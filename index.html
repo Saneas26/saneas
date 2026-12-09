@@ -145,6 +145,16 @@ body>nav{
   nav .nav-wa{padding:8px 11px;font-size:var(--fs-xs)}
 }
 
+/* Franja «Regala Saneas esta Navidad» (09/12/2026, Óscar). Va dentro de la barra fija, arriba de todo;
+   se quita sola el 07/01/2027 (script tras la barra) y con ella su alto (--franja-h). */
+:root{--franja-h:40px}
+body>nav{padding-top:var(--franja-h)}
+.regalo-franja{position:absolute;top:0;left:0;right:0;height:var(--franja-h);display:flex;align-items:center;justify-content:center;gap:12px;
+  background:#1a5a6a;color:#fff;text-decoration:none;font-size:15.5px;font-weight:700;white-space:nowrap;padding:0 12px}
+.regalo-franja span{color:#ffc79f;text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){.regalo-franja:hover span{color:#fff}}
+@media(max-width:390px){.regalo-franja{font-size:14.5px;gap:8px}}
+
 /* Los tres sitios de Saneas, siempre a mano (13/09/2026, Óscar). */
 .nav-links{display:flex;align-items:center;gap:26px;min-width:0}
 .nav-links a{
@@ -816,6 +826,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)window.scrollTo(0,
 
 <!-- NAV -->
 <nav>
+  <a class="regalo-franja" id="regaloFranja" href="/regala">Regala Saneas esta Navidad <span>Ver cómo</span></a>
   <div class="nav-izq"><div class="nav-logo saneas">Saneas®</div><button type="button" class="gs-boton" onclick="GrupoSaneas.abrirMenu()" aria-label="Ver las apps del Grupo Saneas"><span class="gs-b-marca">Grupo <b>Saneas</b> &#9656;</span><span class="gs-b-accion">despliega</span></button></div>
   <nav class="nav-links" aria-label="Secciones de Saneas">
     <a href="#enero">Plaza de enero</a>
@@ -831,7 +842,10 @@ window.addEventListener('pageshow',function(e){if(e.persisted)window.scrollTo(0,
 
 <!-- HERO -->
 <main id="contenido">
-<section style="min-height:100svh;display:flex;align-items:center;padding-top:var(--nav-h,64px);">
+<script>/* la franja del regalo se va sola tras Reyes */
+if(Date.now()>=Date.parse('2027-01-07T00:00:00+01:00')){var rf=document.getElementById('regaloFranja');if(rf)rf.remove();document.documentElement.style.setProperty('--franja-h','0px');}
+</script>
+<section style="min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--nav-h,64px) + var(--franja-h,0px));">
   <div class="hero">
     <div class="hero-left reveal">
       <span class="badge"><span class="badge-dot"></span>Nutrición por suscripción</span>

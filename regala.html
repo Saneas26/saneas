@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Regala Saneas: 1, 3 o 6 meses del plan Completo. Le llega por WhatsApp el día que elijas, en una tarjeta sin precio.">
+<title>Regala Saneas — tarjeta regalo de Navidad y Reyes</title>
+<link rel="canonical" href="https://saneas.es/regala">
+<meta property="og:title" content="Regala Saneas">
+<meta property="og:description" content="1, 3 o 6 meses del plan Completo. Le llega por WhatsApp el día que elijas.">
+<meta property="og:url" content="https://saneas.es/regala">
+<meta property="og:image" content="https://saneas.es/assets/og-saneas.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-200-800-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/quicksand-700-latin.woff2">
+<link rel="stylesheet" href="/assets/legal.css">
+<style>
+/* SANEAS · /regala · tarjeta regalo (BORRADOR 09/12/2026). Legible a 60 años: 17px de base, contraste alto, nada de iconos-emoji. */
+body{line-height:1.55;background:#f7f9fa}
+.rg{max-width:640px;margin:0 auto;padding:22px 18px 60px}
+.rg-hero{background:#1a5a6a;color:#fff;border-radius:22px;padding:26px 22px 24px;position:relative;overflow:hidden}
+.rg-hero h1{font-family:'Quicksand',sans-serif;font-size:34px;line-height:1.15;margin:0 0 12px;color:#fff;padding-right:84px;min-height:72px;display:flex;align-items:center}
+.rg-hero p{font-size:18px;line-height:1.5;color:#eaf5f7;margin:0;font-weight:600}
+.rg-hero svg{position:absolute;right:16px;top:16px;width:80px;height:80px}
+.rg-paso{background:#fff;border:1px solid #dbe5e8;border-radius:18px;padding:20px 18px;margin-top:16px}
+.rg-paso h2{font-size:21px;line-height:1.3;margin:0 0 4px;color:#17343c;display:flex;gap:10px;align-items:center}
+.rg-num{flex:none;width:32px;height:32px;border-radius:50%;background:#F5862E;color:#17343c;font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.rg-paso .ayuda{font-size:16px;color:#3a5a64;font-weight:600;margin:4px 0 14px}
+.rg-ops{display:grid;gap:10px}
+.rg-op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:2px solid #c9d7db;border-radius:14px;padding:14px 16px;font-family:inherit;color:#17343c;cursor:pointer;min-height:64px}
+.rg-op[aria-pressed="true"]{border-color:#307c8d;background:#e9f5f7;box-shadow:0 0 0 2px #307c8d inset}
+.rg-op .bola{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #66757a;display:flex;align-items:center;justify-content:center}
+.rg-op[aria-pressed="true"] .bola{border-color:#307c8d;background:#307c8d}
+.rg-op[aria-pressed="true"] .bola::after{content:'';width:10px;height:10px;border-radius:50%;background:#fff}
+.rg-op .t{font-size:19px;font-weight:800;display:block}
+.rg-op .d{font-size:15.5px;font-weight:600;color:#3a5a64;display:block;margin-top:2px}
+.rg-op .x{flex-basis:100%;padding-left:40px;font-size:15.5px;font-weight:500;color:#3a5a64;display:block;margin-top:-2px;line-height:1.5}
+.rg-op:has(.x){flex-wrap:wrap;row-gap:8px}
+.rg-op:has(.x) > span:nth-child(2){flex:1 1 0;min-width:0}
+.rg-op .p{margin-left:auto;font-size:22px;font-weight:800;color:#17343c;white-space:nowrap}
+.rg-campo{margin:12px 0 0}
+.rg-campo label{display:block;font-size:16px;font-weight:800;color:#17343c;margin-bottom:6px}
+.rg-campo label small{font-weight:600;color:#3a5a64}
+.rg-campo input,.rg-campo textarea{width:100%;font-family:inherit;font-size:18px;color:#17343c;border:2px solid #b9c9cd;border-radius:12px;padding:13px 14px;background:#fff}
+.rg-campo textarea{min-height:92px;resize:vertical}
+.rg-campo input:focus,.rg-campo textarea:focus{outline:none;border-color:#307c8d;box-shadow:0 0 0 3px rgba(48,124,141,.2)}
+.rg-dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rg-cuenta{font-size:14px;color:#3a5a64;font-weight:600;text-align:right;margin-top:4px}
+.rg-check{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5;font-weight:600;color:#17343c;margin:16px 0 0;cursor:pointer}
+.rg-check input{width:26px;height:26px;flex:none;margin-top:1px;accent-color:#307c8d}
+.rg-check a{color:#1a5a6a;font-weight:800}
+.rg-premio{display:flex;gap:12px;align-items:flex-start;background:#fff4e8;border:2px solid #F5862E;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:16.5px;line-height:1.5;font-weight:600;color:#17343c}
+.rg-premio svg{flex:none;width:30px;height:30px;color:#b85c14}
+.rg-resumen{background:#17343c;color:#fff;border-radius:18px;padding:20px 18px;margin-top:16px}
+.rg-resumen .fila{display:flex;justify-content:space-between;gap:12px;font-size:17px;line-height:1.45;padding:5px 0;color:#eaf5f7}
+.rg-resumen .fila b{color:#fff;text-align:right}
+.rg-resumen .total{border-top:1px solid rgba(255,255,255,.25);margin-top:6px;padding-top:10px;font-size:20px;font-weight:800;color:#fff}
+.rg-btn{display:block;width:100%;margin-top:16px;background:#F5862E;color:#17343c;border:0;border-radius:14px;padding:18px;font-family:inherit;font-size:20px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
+.rg-btn:disabled{opacity:.6;cursor:wait}
+.rg-btn.sec{background:#fff;color:#1a5a6a;border:2px solid #307c8d}
+.rg-seguro{font-size:15px;color:#cfe3e7;font-weight:600;text-align:center;margin-top:10px;line-height:1.5}
+.rg-err{background:#fdecec;border:2px solid #c62828;color:#8a1c1c;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;margin-top:14px;line-height:1.45}
+.rg-ok{background:#fff;border:2px solid #307c8d;border-radius:20px;padding:24px 20px;margin-top:16px;text-align:center}
+.rg-ok h2{font-size:26px;margin:0 0 8px;color:#1a5a6a;line-height:1.25}
+.rg-ok p{font-size:17.5px;line-height:1.55;font-weight:600;color:#17343c;margin:8px 0}
+.rg-cod{display:inline-block;white-space:nowrap;font-size:24px;font-weight:800;letter-spacing:2px;background:#eef7f9;border-radius:12px;padding:12px 18px;margin:10px 0;color:#17343c;font-family:'Manrope',monospace}
+.rg-espera{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 10px;font-size:18px;font-weight:700;color:#17343c}
+.rg-rueda{width:44px;height:44px;border-radius:50%;border:5px solid #d6e6ea;border-top-color:#307c8d;animation:rg-g 1s linear infinite}
+@keyframes rg-g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rg-rueda{animation:none}}
+.rg-wa{color:#1a5a6a;font-weight:800}
+.rg-info{background:#fff;border:1px solid #dbe5e8;border-radius:18px;padding:20px 18px;margin-top:16px}
+.rg-info h2{font-size:22px;line-height:1.3;margin:0 0 10px;color:#17343c}
+.rg-info p,.rg-info li{font-size:17px;line-height:1.55;font-weight:500;color:#17343c}
+.rg-info ol{margin:0;padding-left:0;list-style:none;display:grid;gap:12px}
+.rg-info ol b{display:block;font-size:17.5px}
+.rg-info a{color:#1a5a6a;font-weight:800}
+.rg-faq details{border-top:1px solid #dbe5e8;padding:12px 0}
+.rg-faq details:first-of-type{border-top:0}
+.rg-faq summary{font-size:17.5px;font-weight:800;color:#17343c;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px;align-items:center}
+.rg-faq summary::-webkit-details-marker{display:none}
+.rg-faq summary::after{content:'+';font-size:24px;color:#307c8d;font-weight:800}
+.rg-faq details[open] summary::after{content:'–'}
+.rg-faq details p{margin:8px 0 0}
+.oculto{display:none !important}
+@media (max-width:400px){.rg-dos{grid-template-columns:1fr}.rg-hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">Saneas<sup>®</sup></a>
+  <a class="volver" href="/">← Volver a Saneas</a>
+</header>
+
+<main class="rg">
+  <section class="rg-hero">
+    <h1>Regala Saneas esta Navidad</h1>
+    <p>Para alguien que quiere aprender a comer sin pasar hambre, con alguien detrás cada semana. Le llega por WhatsApp, con su nombre y sin precio.</p>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="22" y="52" width="76" height="56" rx="8" fill="#F5862E"/>
+      <rect x="16" y="38" width="88" height="20" rx="6" fill="#ffc79f"/>
+      <rect x="54" y="38" width="12" height="70" fill="#fff"/>
+      <path d="M60 38c-8-18-30-20-30-8 0 8 16 8 30 8zM60 38c8-18 30-20 30-8 0 8-16 8-30 8z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+  <!-- Vuelta de Mollie: comprobación y «gracias» -->
+  <section id="rgVuelta" class="oculto" aria-live="polite"></section>
+
+  <form id="rgForm" class="oculto" novalidate>
+    <div class="rg-paso">
+      <h2><span class="rg-num">1</span>Elige cuánto tiempo</h2>
+      <p class="ayuda">Plan Completo, al precio de siempre.</p>
+      <div class="rg-ops" id="rgMeses" role="group" aria-label="Meses que regalas"></div>
+    </div>
+
+    <div class="rg-paso">
+      <h2><span class="rg-num">2</span>¿Cuándo le llega?</h2>
+      <p class="ayuda">Se lo mandamos por WhatsApp ese día, y tú recibes una copia.</p>
+      <div class="rg-ops" id="rgOcasion" role="group" aria-label="Cuándo le llega"></div>
+    </div>
+
+    <div class="rg-paso">
+      <h2><span class="rg-num">3</span>¿Para quién es?</h2>
+      <div class="rg-dos">
+        <div class="rg-campo"><label for="d_nombre">Su nombre</label><input id="d_nombre" autocomplete="off" maxlength="60"></div>
+        <div class="rg-campo"><label for="d_apellido">Su apellido</label><input id="d_apellido" autocomplete="off" maxlength="80"></div>
+      </div>
+      <div class="rg-campo"><label for="d_tel">Su teléfono <small>(a este WhatsApp le llega)</small></label><input id="d_tel" type="tel" inputmode="tel" autocomplete="off" placeholder="600 000 000"></div>
+      <div class="rg-campo"><label for="d_email">Su correo <small>(si lo sabes; no hace falta)</small></label><input id="d_email" type="email" autocomplete="off" maxlength="120"></div>
+      <div class="rg-campo"><label for="d_nota">Unas palabras tuyas <small>(opcional)</small></label>
+        <textarea id="d_nota" maxlength="200" placeholder="Por ejemplo: Feliz Navidad, mamá. Esta vez lo hacemos juntas."></textarea>
+        <div class="rg-cuenta"><span id="d_nota_n">0</span> de 200</div></div>
+    </div>
+
+    <div class="rg-paso">
+      <h2><span class="rg-num">4</span>Tus datos</h2>
+      <p class="ayuda">Para mandarte el código, la factura y la copia del regalo.</p>
+      <div class="rg-dos">
+        <div class="rg-campo"><label for="c_nombre">Tu nombre</label><input id="c_nombre" autocomplete="given-name" maxlength="60"></div>
+        <div class="rg-campo"><label for="c_apellido">Tu apellido</label><input id="c_apellido" autocomplete="family-name" maxlength="80"></div>
+      </div>
+      <div class="rg-campo"><label for="c_tel">Tu teléfono</label><input id="c_tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></div>
+      <div class="rg-campo"><label for="c_email">Tu correo</label><input id="c_email" type="email" autocomplete="email" maxlength="120" placeholder="tucorreo@email.com"></div>
+      <div class="rg-premio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l3.7 7.6 8.3 1.2-6 5.9 1.4 8.3L16 22l-7.4 4 1.4-8.3-6-5.9 8.3-1.2z" fill="currentColor"/></svg>
+        <span>Si ya eres de Saneas, te sumamos <b>7 días a tu plan por cada mes que regales</b>. Lo hacemos solos, con tu correo o tu teléfono.</span>
+      </div>
+      <label class="rg-check"><input type="checkbox" id="c_acepto"><span>He leído las <a href="/condiciones" target="_blank" rel="noopener">condiciones</a> y la <a href="/privacidad" target="_blank" rel="noopener">información de privacidad</a>. Os doy el teléfono de la persona a la que regalo solo para que le mandéis la tarjeta por WhatsApp.</span></label>
+    </div>
+
+    <div class="rg-resumen">
+      <div class="fila"><span>Regalas</span><b id="rsMeses">—</b></div>
+      <div class="fila"><span>Le llega</span><b id="rsEnvio">—</b></div>
+      <div class="fila"><span>Empieza</span><b id="rsInicio">—</b></div>
+      <div class="fila total"><span>Total</span><b id="rsTotal">—</b></div>
+      <div id="rgErr" class="rg-err oculto" role="alert"></div>
+      <button class="rg-btn" id="rgPagar" type="submit">Pagar con tarjeta</button>
+      <p class="rg-seguro">Pago único y seguro con Mollie. Después no se cobra nada más.<br>Puede activarlo hasta el 31 de marzo de 2027.</p>
+    </div>
+  </form>
+
+  <section class="rg-info rg-extra oculto" aria-labelledby="rgComo">
+    <h2 id="rgComo">Cómo funciona</h2>
+    <ol>
+      <li><b>1. Eliges el regalo.</b>Cuántos meses, para quién (su nombre y su teléfono) y si es para Navidad o para Reyes.</li>
+      <li><b>2. Le llega el día que toca.</b>Si es de Navidad, le llega por WhatsApp el 24 de diciembre y empieza el 2 de enero. Si es de Reyes, le llega el 5 de enero y empieza el 11 de enero. Con su nombre, el tuyo y sin precio. Tú recibes una copia.</li>
+      <li><b>3. Lo activa y empieza.</b>Pulsa «Activar mi regalo», nos deja sus datos y el día de inicio empieza.</li>
+    </ol>
+  </section>
+
+  <section class="rg-info rg-extra oculto">
+    <h2>Un consejo antes de regalar</h2>
+    <p style="margin:0">Regálalo a alguien que te haya dicho que quiere cuidarse. Un regalo así se recibe mejor cuando se ha hablado antes que como sorpresa.</p>
+  </section>
+
+  <section class="rg-info rg-faq rg-extra oculto">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Hasta cuándo puedo comprarlo?</summary>
+      <p>Para Navidad, hasta el 24 de diciembre a las 18:00 (hora peninsular), y le llega ese mismo día. Para Reyes, hasta el 5 de enero a las 18:00, y le llega ese mismo día. Con «Enviar ya», hasta el 6 de enero.</p></details>
+    <details><summary>¿Cuándo empieza?</summary>
+      <p>El 2 de enero si es un regalo de Navidad, y el 11 de enero si es de Reyes. Si lo envías ya, el 2 de enero.</p></details>
+    <details><summary>¿Hasta cuándo puede activarlo?</summary>
+      <p>Hasta el 31 de marzo de 2027. Sus meses empiezan a contar el día de inicio; si lo activa más tarde, desde el día que lo active.</p></details>
+    <details><summary>¿Y si yo ya soy cliente?</summary>
+      <p>Por cada mes que regales, te sumamos 7 días a tu plan. Si regalas 3 meses, son 21 días más para ti.</p></details>
+    <details><summary>¿Y si la persona a la que se lo regalo ya está en Saneas?</summary>
+      <p>Los meses se suman a su plan.</p></details>
+    <details><summary>¿Qué necesita tener en casa?</summary>
+      <p>Una báscula, un plicómetro y una cinta métrica. Se compran aparte; estos son los que usamos: <a href="https://www.amazon.es/dp/B081H7CTCW" target="_blank" rel="noopener">báscula</a> y <a href="https://amzn.eu/d/0fP9c5RN" target="_blank" rel="noopener">plicómetro con cinta</a>.</p></details>
+    <details><summary>¿Verá lo que ha costado?</summary>
+      <p>No. Ni en el WhatsApp ni en su tarjeta aparece el precio.</p></details>
+    <details><summary>¿Y si Saneas no es lo adecuado para esa persona?</summary>
+      <p>Es para mayores de 18 años. Antes de empezar rellena su ficha de salud. Antes de regalarlo, mira <a href="/para-quien-no-es">para quién no es Saneas</a>.</p></details>
+  </section>
+
+  <section id="rgCerrada" class="rg-ok oculto">
+    <h2>La tarjeta regalo ya no está a la venta</h2>
+    <p>Si quieres regalar Saneas, escríbenos y lo vemos contigo.</p>
+    <a class="rg-btn sec" href="https://api.whatsapp.com/send?phone=34689806987&text=Hola%2C%20quiero%20regalar%20Saneas." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </section>
+</main>
+
+<footer>
+  <nav>
+    <a href="/">Inicio</a>
+    <a href="/condiciones">Condiciones</a>
+    <a href="/para-quien-no-es">Para quién no es</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="/aviso-legal">Aviso legal</a>
+    <a href="/cookies">Cookies</a>
+  </nav>
+  © 2026 Saneas® · Nutrición online personalizada
+</footer>
+
+<script>
+/* SANEAS · /regala (BORRADOR 09/12/2026). Precios y ocasiones: RPC regalo_precios (de la tabla tarifas).
+   Pago: edge «regalo» {accion:'crear'} → Mollie (pago único) → vuelve a /regala?pedido=… → {accion:'estado'}. */
+(function(){
+  var SB = 'https://uisrxztowgdpkxeuznfh.supabase.co';
+  var CLAVE = 'sb_publishable_8ybOGHnn9rsMDf57mx-Igw_AVvWK30D';
+  var H = { 'apikey': CLAVE, 'Authorization': 'Bearer ' + CLAVE, 'Content-Type': 'application/json' };
+  var MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var st = { meses: 3, ocasion: null, datos: null };
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function fTxt(iso){ var p = String(iso).split('-'); return (+p[2]) + ' de ' + MES[+p[1] - 1]; }
+  function euros(n){ return String(Number(n).toFixed(2)).replace('.00', '').replace('.', ',') + ' €'; }
+  function hoyISO(){ return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' }); }
+  function rpc(fn, body){ return fetch(SB + '/rest/v1/rpc/' + fn, { method: 'POST', headers: H, body: JSON.stringify(body || {}) }).then(function(r){ return r.json(); }); }
+  function edge(body){ return fetch(SB + '/functions/v1/regalo', { method: 'POST', headers: H, body: JSON.stringify(body) }).then(function(r){ return r.json(); }); }
+  var OCAS = {
+    navidad: { t: 'Navidad', d: function(o){ return 'Le llega el ' + fTxt(o.envio) + '. Empieza el ' + fTxt(o.inicio) + '. Puedes comprarlo hasta el ' + fTxt(o.envio) + ' a las 18:00.'; } },
+    reyes:   { t: 'Reyes',   d: function(o){ return 'Le llega el ' + fTxt(o.envio) + '. Empieza el ' + fTxt(o.inicio) + '. Puedes comprarlo hasta el ' + fTxt(o.envio) + ' a las 18:00.'; } },
+    ya:      { t: 'Enviar ya', d: function(o){ return 'Le llega hoy. Empieza el ' + fTxt(o.inicio) + '.'; } }
+  };
+
+  // Textos de Speaker (09/12/2026)
+  var MESES = {
+    1: { t: 'Para empezar con buen pie', d: 'Su primera consulta por teléfono con Óscar, su dieta hecha a su medida, seguimiento cada semana con un audio que analiza cómo va, plan de entrenamiento, más de 1.000 recetas y la app.' },
+    3: { t: 'Para coger el ritmo', d: 'Todo lo del mes, durante tres meses. Tiempo para ver el cambio de tendencia y para aprender a comer bien sin pensarlo.' },
+    6: { t: 'Para llegar y quedarse ahí', d: 'Todo lo del mes, durante seis meses. Tiempo para llegar a su objetivo, paso a paso, y para aprender a mantenerlo.' }
+  };
+  function pintarOpciones(){
+    var d = st.datos;
+    $('rgMeses').innerHTML = d.opciones.map(function(o){
+      return '<button type="button" class="rg-op" data-meses="' + o.meses + '" aria-pressed="' + (o.meses === st.meses) + '"><span class="bola"></span>'
+        + '<span><span class="t">' + (o.meses === 1 ? '1 mes' : o.meses + ' meses') + '</span><span class="d">'
+        + (MESES[o.meses] ? MESES[o.meses].t : '') + '</span></span>'
+        + '<span class="p">' + euros(o.precio) + '</span>'
+        + (MESES[o.meses] ? '<span class="x">' + MESES[o.meses].d + '</span>' : '') + '</button>';
+    }).join('');
+    var occ = ['navidad','reyes','ya'].filter(function(k){ return d.ocasiones && d.ocasiones[k]; });
+    if (!st.ocasion || occ.indexOf(st.ocasion) < 0) st.ocasion = occ[0] || null;
+    $('rgOcasion').innerHTML = occ.map(function(k){
+      var o = d.ocasiones[k];
+      return '<button type="button" class="rg-op" data-ocasion="' + k + '" aria-pressed="' + (k === st.ocasion) + '"><span class="bola"></span>'
+        + '<span><span class="t">' + OCAS[k].t + '</span><span class="d">' + OCAS[k].d(o) + '</span></span></button>';
+    }).join('');
+    resumen();
+  }
+  function resumen(){
+    var d = st.datos, op = d.opciones.filter(function(o){ return o.meses === st.meses; })[0], oc = st.ocasion && d.ocasiones[st.ocasion];
+    $('rsMeses').textContent = (st.meses === 1 ? '1 mes' : st.meses + ' meses') + ' · plan Completo';
+    $('rsEnvio').textContent = oc ? (st.ocasion === 'ya' ? 'hoy' : 'el ' + fTxt(oc.envio)) : '—';
+    $('rsInicio').textContent = oc ? 'el ' + fTxt(oc.inicio) : '—';
+    $('rsTotal').textContent = op ? euros(op.precio) : '—';
+    $('rgPagar').textContent = op ? 'Pagar ' + euros(op.precio) + ' con tarjeta' : 'Pagar con tarjeta';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.rg-op'); if (!b) return;
+    if (b.dataset.meses) st.meses = +b.dataset.meses;
+    if (b.dataset.ocasion) st.ocasion = b.dataset.ocasion;
+    pintarOpciones();
+  });
+  $('d_nota').addEventListener('input', function(){ $('d_nota_n').textContent = this.value.length; });
+
+  var ERR = {
+    comprador_nombre: 'Escribe tu nombre y tu apellido.', comprador_tel: 'Revisa tu teléfono. Si no es de España, ponlo con su prefijo.',
+    comprador_email: 'Revisa tu correo: parece que le falta algo.', dest_nombre: 'Escribe el nombre y el apellido de la persona a la que regalas.',
+    dest_tel: 'Revisa su teléfono: es el WhatsApp al que le llega el regalo.', dest_email: 'Revisa su correo o déjalo en blanco.',
+    nota: 'Las palabras tuyas: como mucho 200 letras y sin enlaces.', meses: 'Elige cuántos meses regalas.', ocasion: 'Elige cuándo le llega.',
+    acepto: 'Para seguir, marca la casilla de las condiciones.', cerrada: 'La tarjeta regalo ya no está a la venta.',
+    muchos_intentos: 'Has intentado pagar varias veces seguidas. Espera unos minutos y vuelve a probar.'
+  };
+  function error(t){ var e = $('rgErr'); e.textContent = t; e.classList.remove('oculto'); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  function val(id){ return $(id).value.trim(); }
+
+  $('rgForm').addEventListener('submit', function(ev){
+    ev.preventDefault(); $('rgErr').classList.add('oculto');
+    var p = { accion: 'crear', meses: st.meses, ocasion: st.ocasion,
+      dest_nombre: val('d_nombre'), dest_apellido: val('d_apellido'), dest_tel: val('d_tel'), dest_email: val('d_email'), nota: val('d_nota'),
+      comprador_nombre: val('c_nombre'), comprador_apellido: val('c_apellido'), comprador_tel: val('c_tel'), comprador_email: val('c_email'),
+      acepto: $('c_acepto').checked };
+    if (!p.ocasion) return error(ERR.ocasion);
+    if (p.dest_nombre.length < 2 || p.dest_apellido.length < 2) return error(ERR.dest_nombre);
+    if (p.dest_tel.replace(/\D/g, '').length < 9) return error(ERR.dest_tel);
+    if (p.comprador_nombre.length < 2 || p.comprador_apellido.length < 2) return error(ERR.comprador_nombre);
+    if (p.comprador_tel.replace(/\D/g, '').length < 9) return error(ERR.comprador_tel);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.comprador_email)) return error(ERR.comprador_email);
+    if (!p.acepto) return error(ERR.acepto);
+    var btn = $('rgPagar'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'Preparando el pago…';
+    edge(p).then(function(r){
+      if (r && r.ok && r.checkoutUrl){ location.href = r.checkoutUrl; return; }
+      error(ERR[r && r.error] || 'No se ha podido preparar el pago. Inténtalo otra vez o escríbenos por WhatsApp al 689 806 987.');
+      btn.disabled = false; btn.textContent = txt;
+    }).catch(function(){ error('No hay conexión. Inténtalo otra vez en un momento.'); btn.disabled = false; btn.textContent = txt; });
+  });
+
+  /* ── Vuelta de Mollie ── */
+  function vuelta(pedido){
+    var caja = $('rgVuelta'); caja.classList.remove('oculto');
+    caja.innerHTML = '<div class="rg-ok"><div class="rg-espera"><div class="rg-rueda"></div>Comprobando tu pago…</div></div>';
+    var pausas = [0, 1500, 2500, 3500, 5000, 7000], i = 0;
+    function otra(){
+      if (i >= pausas.length) return pinta({ ok: true, estado: 'pendiente_pago', lento: true });
+      setTimeout(function(){
+        edge({ accion: 'estado', pedido: pedido }).then(function(r){
+          if (r && r.ok && r.estado === 'pendiente_pago' && i < pausas.length) { i++; return otra(); }
+          pinta(r);
+        }).catch(function(){ i++; otra(); });
+      }, pausas[i]);
+    }
+    otra();
+    function pinta(r){
+      if (!r || !r.ok){ caja.innerHTML = '<div class="rg-ok"><h2>No encontramos este pedido</h2><p>Si has pagado, escríbenos y lo miramos al momento.</p><a class="rg-btn sec" href="https://api.whatsapp.com/send?phone=34689806987&text=Hola%2C%20he%20comprado%20una%20tarjeta%20regalo%20y%20no%20me%20aparece." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>'; return; }
+      if (r.codigo){
+        var cuando = r.fecha_envio <= hoyISO() ? 'hoy' : 'el ' + r.fecha_envio_txt;
+        caja.innerHTML = '<div class="rg-ok"><h2>Tu regalo para ' + esc(r.destinatario) + ' está listo</h2>'
+          + '<p>Le llegará por WhatsApp <b>' + esc(cuando) + '</b>, con su tarjeta. Empieza el <b>' + esc(r.fecha_inicio_txt) + '</b>.</p>'
+          + '<p>Este es el código de la tarjeta:</p><div class="rg-cod">' + esc(r.codigo) + '</div>'
+          + '<p>Te lo hemos mandado también por correo, con la factura.</p>'
+          + (r.premio_dias ? '<p style="background:#fff4e8;border-radius:12px;padding:10px 12px">Como ya eres de Saneas, te hemos sumado <b>' + r.premio_dias + ' días</b> a tu plan.</p>' : '')
+          + '<a class="rg-btn" href="' + esc(r.enlace) + '">Ver la tarjeta</a></div>';
+        try { history.replaceState(null, '', '/regala'); } catch (e) {}
+        return;
+      }
+      if (r.estado === 'cancelada'){
+        caja.innerHTML = '<div class="rg-ok"><h2>El pago no se ha completado</h2><p>No se ha cobrado nada. Puedes volver a intentarlo cuando quieras.</p><a class="rg-btn" href="/regala">Volver a intentarlo</a></div>'; return;
+      }
+      caja.innerHTML = '<div class="rg-ok"><h2>Tu pago está a medias</h2><p>Si ya lo has terminado, en unos minutos te llega el correo con el código. Si no, puedes terminarlo ahora.</p>'
+        + (r.checkoutUrl ? '<a class="rg-btn" href="' + esc(r.checkoutUrl) + '">Terminar el pago</a>' : '')
+        + '<a class="rg-btn sec" href="https://api.whatsapp.com/send?phone=34689806987&text=Hola%2C%20tengo%20una%20duda%20con%20mi%20tarjeta%20regalo." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>';
+    }
+  }
+
+  var pedido = new URLSearchParams(location.search).get('pedido');
+  if (pedido && /^[0-9a-f-]{36}$/i.test(pedido)) { vuelta(pedido); return; }
+  rpc('regalo_precios').then(function(d){
+    if (!d || !d.ok || !d.opciones) throw new Error('precios');
+    if (!d.abierta){ $('rgCerrada').classList.remove('oculto'); return; }
+    st.datos = d; $('rgForm').classList.remove('oculto'); document.querySelectorAll('.rg-extra').forEach(function(x){ x.classList.remove('oculto'); }); pintarOpciones();
+  }).catch(function(){
+    $('rgCerrada').classList.remove('oculto');
+    $('rgCerrada').querySelector('h2').textContent = 'No se ha podido cargar la tarjeta regalo';
+    $('rgCerrada').querySelector('p').textContent = 'Vuelve a probar en un momento o escríbenos y te ayudamos.';
+  });
+})();
+</script>
+</body>
+</html>
