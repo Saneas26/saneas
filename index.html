@@ -8,6 +8,8 @@
 <meta property="og:description" content="Nutrición por suscripción. Desde 30€/mes. Sin permanencia. Sin suplementos.">
 <meta property="og:url" content="https://saneas.es">
 <title>Saneas® — Tu nutricionista online</title>
+<script>/* Navidad 2026: todo lo navideño cuelga de html.navidad y se va solo el 07/01/2027 */
+if(Date.now()<Date.parse('2027-01-07T00:00:00+01:00'))document.documentElement.classList.add('navidad');</script>
 <link rel="canonical" href="https://saneas.es/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saneas">
@@ -145,15 +147,50 @@ body>nav{
   nav .nav-wa{padding:8px 11px;font-size:var(--fs-xs)}
 }
 
-/* Franja «Regala Saneas esta Navidad» (09/12/2026, Óscar). Va dentro de la barra fija, arriba de todo;
-   se quita sola el 07/01/2027 (script tras la barra) y con ella su alto (--franja-h). */
-:root{--franja-h:40px}
+/* Navidad 2026 (09/12/2026, Óscar). Todo cuelga de html.navidad, que pone un script del <head>
+   solo hasta el 07/01/2027; sin esa clase no se ve nada y --franja-h vuelve a 0.
+   1) Cinta con lazo arriba de la barra fija (adorno, sin texto): azul petróleo, cinta naranja, lazo crema
+      y unos destellos que respetan prefers-reduced-motion.
+   2) Tarjeta «Estas Navidades, el mejor regalo» en el hero (único aviso: antes había una franja con texto). */
+:root{--franja-h:0px}
+html.navidad{--franja-h:26px}
 body>nav{padding-top:var(--franja-h)}
-.regalo-franja{position:absolute;top:0;left:0;right:0;height:var(--franja-h);display:flex;align-items:center;justify-content:center;gap:12px;
-  background:#1a5a6a;color:#fff;text-decoration:none;font-size:15.5px;font-weight:700;white-space:nowrap;padding:0 12px}
-.regalo-franja span{color:#ffc79f;text-decoration:underline;text-underline-offset:3px}
-@media (hover:hover) and (pointer:fine){.regalo-franja:hover span{color:#fff}}
-@media(max-width:390px){.regalo-franja{font-size:14.5px;gap:8px}}
+.regalo-franja,.navi-regalo{display:none}
+html.navidad .regalo-franja{display:block;position:absolute;top:0;left:0;right:0;height:var(--franja-h);overflow:hidden;pointer-events:none;
+  background:linear-gradient(to bottom,#1a5a6a 0,#1a5a6a 9px,#ffd9b8 9px,#ffd9b8 10px,#F5862E 10px,#F5862E 16px,#ffd9b8 16px,#ffd9b8 17px,#1a5a6a 17px)}
+.regalo-franja .navi-lazo-cab{position:absolute;left:50%;top:0;width:48px;height:27px;transform:translateX(-50%)}
+.regalo-franja .navi-brillo{position:absolute;width:10px;height:10px;fill:#ffd9b8;opacity:.85;animation:navi-brilla 3.6s ease-in-out infinite}
+.navi-brillo.b1{left:7%;top:0}.navi-brillo.b2{left:21%;top:17px;animation-delay:-1.2s}.navi-brillo.b3{left:35%;top:0;animation-delay:-2.4s}
+.navi-brillo.b4{left:63%;top:17px;animation-delay:-.6s}.navi-brillo.b5{left:78%;top:0;animation-delay:-1.8s}.navi-brillo.b6{left:92%;top:17px;animation-delay:-3s}
+@keyframes navi-brilla{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1)}}
+@media(max-width:560px){.navi-brillo.b3,.navi-brillo.b4{display:none}}
+
+html.navidad .navi-regalo{display:block;position:relative;width:100%;max-width:420px;margin:0 0 32px;
+  padding:24px 24px 24px 74px;border-radius:24px;text-align:left;text-decoration:none;
+  background:#1a5a6a;color:#fff;box-shadow:0 18px 44px rgba(23,52,60,.28);transition:transform .15s}
+.navi-regalo .navi-cinta-v{position:absolute;top:0;bottom:0;left:30px;width:14px;background:#F5862E;
+  border-left:2px solid #ffd9b8;border-right:2px solid #ffd9b8}
+.navi-regalo .navi-lazo{position:absolute;top:14px;left:4px;width:66px;height:38px}
+.navi-regalo .navi-k{display:block;font-size:16px;font-weight:800;color:#ffd9b8;letter-spacing:.2px;line-height:1.3}
+.navi-regalo .navi-t{display:block;font-size:30px;font-weight:900;letter-spacing:-.6px;line-height:1.1;margin-top:4px}
+.navi-regalo .navi-f{display:block;font-size:16.5px;font-weight:600;line-height:1.5;margin-top:10px}
+.navi-regalo .navi-b{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:#F5862E;color:#17343c;
+  font-size:18px;font-weight:800;padding:13px 26px;border-radius:999px;letter-spacing:-.2px;transition:background .2s}
+@media (hover:hover) and (pointer:fine){html.navidad .navi-regalo:hover{transform:translateY(-2px)}.navi-regalo:hover .navi-b{background:#ff9445}}
+html.navidad .navi-regalo:active{transform:scale(.98)}
+html.navidad .navi-regalo:focus-visible{outline:3px solid #F5862E;outline-offset:3px}
+html.navidad .hero-visual{display:flex;flex-direction:column;align-items:flex-start}
+/* En escritorio la columna derecha crece con la tarjeta: arriba las dos, para no bajar «Ver los planes». */
+@media(min-width:901px){html.navidad .hero{align-items:start}}
+/* En el móvil la tarjeta va justo bajo «Ver los planes»: se sube un poco el hero para que asome sin hacer scroll,
+   y no espera a la animación de aparición (asomando solo un trozo no llegaría a mostrarse). */
+@media(max-width:900px){
+  html.navidad .hero{padding-top:16px;gap:28px}
+  html.navidad .hero-visual{align-items:center}
+  html.navidad .hero-visual.reveal{opacity:1;transform:none}
+}
+@media(max-width:390px){html.navidad .navi-regalo{padding:22px 18px 22px 64px}.navi-regalo .navi-cinta-v{left:24px}.navi-regalo .navi-lazo{left:-2px}.navi-regalo .navi-t{font-size:27px}.navi-regalo .navi-k{font-size:15px;letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){.regalo-franja .navi-brillo{animation:none;opacity:.85;transform:none}html.navidad .navi-regalo,.navi-regalo .navi-b{transition:none}}
 
 /* Los tres sitios de Saneas, siempre a mano (13/09/2026, Óscar). */
 .nav-links{display:flex;align-items:center;gap:26px;min-width:0}
@@ -826,7 +863,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)window.scrollTo(0,
 
 <!-- NAV -->
 <nav>
-  <a class="regalo-franja" id="regaloFranja" href="/regala">Regala Saneas esta Navidad <span>Ver cómo</span></a>
+  <div class="regalo-franja" id="regaloFranja" aria-hidden="true"><svg class="navi-brillo b1" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b2" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b3" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b4" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b5" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b6" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-lazo-cab" viewBox="0 0 70 40" aria-hidden="true"><path d="M34 20C20 2 2 2 4 14c2 10 18 8 30 6zM36 20c14-18 32-18 30-6-2 10-18 8-30 6z" fill="#F5862E" stroke="#ffd9b8" stroke-width="2.4" stroke-linejoin="round"/><circle cx="35" cy="20" r="6.5" fill="#ffd9b8"/></svg></div>
   <div class="nav-izq"><div class="nav-logo saneas">Saneas®</div><button type="button" class="gs-boton" onclick="GrupoSaneas.abrirMenu()" aria-label="Ver las apps del Grupo Saneas"><span class="gs-b-marca">Grupo <b>Saneas</b> &#9656;</span><span class="gs-b-accion">despliega</span></button></div>
   <nav class="nav-links" aria-label="Secciones de Saneas">
     <a href="#enero">Plaza de enero</a>
@@ -842,9 +879,6 @@ window.addEventListener('pageshow',function(e){if(e.persisted)window.scrollTo(0,
 
 <!-- HERO -->
 <main id="contenido">
-<script>/* la franja del regalo se va sola tras Reyes */
-if(Date.now()>=Date.parse('2027-01-07T00:00:00+01:00')){var rf=document.getElementById('regaloFranja');if(rf)rf.remove();document.documentElement.style.setProperty('--franja-h','0px');}
-</script>
 <section style="min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--nav-h,64px) + var(--franja-h,0px));">
   <div class="hero">
     <div class="hero-left reveal">
@@ -861,6 +895,14 @@ if(Date.now()>=Date.parse('2027-01-07T00:00:00+01:00')){var rf=document.getEleme
       </a>
     </div>
     <div class="hero-visual reveal reveal-delay-2">
+      <a class="navi-regalo" href="/regala">
+        <span class="navi-cinta-v" aria-hidden="true"></span>
+        <svg class="navi-lazo" viewBox="0 0 70 40" aria-hidden="true"><path d="M34 20C20 2 2 2 4 14c2 10 18 8 30 6zM36 20c14-18 32-18 30-6-2 10-18 8-30 6z" fill="#F5862E" stroke="#ffd9b8" stroke-width="2.4" stroke-linejoin="round"/><circle cx="35" cy="20" r="6.5" fill="#ffd9b8"/></svg>
+        <span class="navi-k">Estas Navidades, el mejor regalo</span>
+        <span class="navi-t">Tarjeta Saneas</span>
+        <span class="navi-f">Su plan, su consulta cada semana y aprender a comer sin pasar hambre. Un regalo que se usa todos los días, no uno que acaba en un cajón.</span>
+        <span class="navi-b">Regala salud <span aria-hidden="true">→</span></span>
+      </a>
       <div class="phone-wrap">
         <video autoplay muted loop playsinline preload="metadata" poster="assets/video-poster.jpg" width="360" height="640"
                data-motion="auto">
