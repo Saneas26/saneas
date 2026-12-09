@@ -63,7 +63,7 @@ body{line-height:1.6;background:#f3efe8}
 <main class="tj" id="tj"><div class="tj-espera">Abriendo tu regalo…</div></main>
 
 <script>
-/* SANEAS · /tarjeta (BORRADOR 09/12/2026). Datos: RPC regalo_tarjeta(p_codigo) con la clave pública: nombres, meses, fechas,
+/* SANEAS · /tarjeta (09/12/2026; v2: código de 8 números, se lee por la edge «regalo» {accion:'tarjeta'} con freno de intentos): nombres, meses, fechas,
    código, nota y el texto (de tarjetas_regalo_textos, se cambia por SQL sin tocar esta página). Nunca el precio. */
 (function(){
   var SB = 'https://uisrxztowgdpkxeuznfh.supabase.co', CLAVE = 'sb_publishable_8ybOGHnn9rsMDf57mx-Igw_AVvWK30D';
@@ -81,11 +81,17 @@ body{line-height:1.6;background:#f3efe8}
   var codigo = (new URLSearchParams(location.search).get('c') || '').trim();
   if (!codigo){ aviso('No encontramos esta tarjeta', 'Revisa el enlace que te han mandado. Si no lo ves claro, escríbenos y te ayudamos.', '<a class="tj-btn sec" href="' + WA + encodeURIComponent('Hola, tengo una tarjeta regalo de Saneas y no consigo abrirla.') + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>'); return; }
 
-  fetch(SB + '/rest/v1/rpc/regalo_tarjeta', { method: 'POST',
+  var ses = '';
+  try { ses = localStorage.getItem('saneas_rg_ses') || ''; if (!ses) { ses = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(function(b){ return b.toString(16).padStart(2, '0'); }).join(''); localStorage.setItem('saneas_rg_ses', ses); } } catch (e) {}
+  fetch(SB + '/functions/v1/regalo', { method: 'POST',
     headers: { 'apikey': CLAVE, 'Authorization': 'Bearer ' + CLAVE, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_codigo: codigo }) })
+    body: JSON.stringify({ accion: 'tarjeta', codigo: codigo, ses: ses }) })
   .then(function(r){ return r.json(); })
   .then(function(t){
+    if (t && t.error === 'espera'){
+      aviso('Espera un momento', 'Se han probado varios códigos seguidos. Por seguridad, espera ' + (t.minutos || 15) + ' minutos y vuelve a abrir tu enlace.', '');
+      return;
+    }
     if (!t || !t.ok){
       aviso('No encontramos esta tarjeta', 'Revisa el enlace que te han mandado. Si no lo ves claro, escríbenos y te ayudamos.',
         '<a class="tj-btn sec" href="' + WA + encodeURIComponent('Hola, tengo una tarjeta regalo de Saneas (' + codigo + ') y no consigo abrirla.') + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>');
@@ -97,7 +103,7 @@ body{line-height:1.6;background:#f3efe8}
       + '<div class="tj-para">Para</div><div class="tj-nombre">' + esc(t.destinatario_completo) + '</div>'
       + '<div class="tj-meses">' + esc(t.meses_txt) + ' del plan Completo<small>Empieza el ' + esc(t.fecha_inicio_txt) + '</small></div>'
       + '<div class="tj-de">De parte de <b>' + esc(t.comprador_completo) + '</b></div>'
-      + '<div class="tj-cod"><span>Código</span>' + esc(t.codigo) + '</div>'
+      + '<div class="tj-cod"><span>Código</span>' + esc(t.codigo_ver || t.codigo) + '</div>'
       + '</div></div>';
     var nota = t.nota ? '<div class="tj-nota">«' + esc(t.nota) + '»<small>' + esc(t.comprador) + '</small></div>' : '';
     var cab = (t.titulo || t.subtitulo) ? '<div class="tj-cab">' + (t.titulo ? '<h1>' + conEnlaces(t.titulo) + '</h1>' : '') + (t.subtitulo ? '<p>' + conEnlaces(t.subtitulo) + '</p>' : '') + '</div>' : '';
@@ -110,11 +116,11 @@ body{line-height:1.6;background:#f3efe8}
       pie = '<a class="tj-btn sec" href="https://app.saneas.es/">Este regalo ya está activado · Entrar en mi app</a>';
     } else if (t.estado === 'caducada'){
       pie = '<p class="tj-pie">Este regalo se podía activar hasta el 31 de marzo de 2027. Escríbenos y lo vemos.</p>'
-        + '<a class="tj-btn sec" href="' + WA + encodeURIComponent('Hola, tengo una tarjeta regalo de Saneas (' + t.codigo + ').') + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>';
+        + '<a class="tj-btn sec" href="' + WA + encodeURIComponent('Hola, tengo una tarjeta regalo de Saneas (' + (t.codigo_ver || t.codigo) + ').') + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>';
     } else {
       pie = '<a class="tj-btn" href="' + APP + encodeURIComponent(t.codigo) + '">Activar mi regalo</a>'
         + '<p class="tj-pie">Puedes activarlo hasta el 31 de marzo de 2027.<br>'
-        + '¿Alguna duda? <a href="' + WA + encodeURIComponent('Hola, tengo una tarjeta regalo de Saneas (' + t.codigo + ') y tengo una duda.') + '" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>';
+        + '¿Alguna duda? <a href="' + WA + encodeURIComponent('Hola, tengo una tarjeta regalo de Saneas (' + (t.codigo_ver || t.codigo) + ') y tengo una duda.') + '" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>';
     }
     caja.innerHTML = cab + tarjeta + nota + texto + pie + (t.estado === 'activa' ? material : '') + firma;
   })

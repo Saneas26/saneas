@@ -292,7 +292,7 @@ body{line-height:1.55;background:#f7f9fa}
     var p = { accion: 'crear', meses: st.meses, ocasion: st.ocasion,
       dest_nombre: val('d_nombre'), dest_apellido: val('d_apellido'), dest_tel: val('d_tel'), dest_email: val('d_email'), nota: val('d_nota'),
       comprador_nombre: val('c_nombre'), comprador_apellido: val('c_apellido'), comprador_tel: val('c_tel'), comprador_email: val('c_email'),
-      acepto: $('c_acepto').checked };
+      acepto: $('c_acepto').checked, prueba: new URLSearchParams(location.search).get('prueba') || undefined };
     if (!p.ocasion) return error(ERR.ocasion);
     if (p.dest_nombre.length < 2 || p.dest_apellido.length < 2) return error(ERR.dest_nombre);
     if (p.dest_tel.replace(/\D/g, '').length < 9) return error(ERR.dest_tel);
@@ -329,7 +329,7 @@ body{line-height:1.55;background:#f7f9fa}
         var cuando = r.fecha_envio <= hoyISO() ? 'hoy' : 'el ' + r.fecha_envio_txt;
         caja.innerHTML = '<div class="rg-ok"><h2>Tu regalo para ' + esc(r.destinatario) + ' está listo</h2>'
           + '<p>Le llegará por WhatsApp <b>' + esc(cuando) + '</b>, con su tarjeta. Empieza el <b>' + esc(r.fecha_inicio_txt) + '</b>.</p>'
-          + '<p>Este es el código de la tarjeta:</p><div class="rg-cod">' + esc(r.codigo) + '</div>'
+          + '<p>Este es el código de la tarjeta:</p><div class="rg-cod">' + esc(r.codigo_ver || r.codigo) + '</div>'
           + '<p>Te lo hemos mandado también por correo, con la factura.</p>'
           + (r.premio_dias ? '<p style="background:#fff4e8;border-radius:12px;padding:10px 12px">Como ya eres de Saneas, te hemos sumado <b>' + r.premio_dias + ' días</b> a tu plan.</p>' : '')
           + '<a class="rg-btn" href="' + esc(r.enlace) + '">Ver la tarjeta</a></div>';
