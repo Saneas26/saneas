@@ -607,11 +607,12 @@ body{line-height:1.55;background:#f7f9fa}
       }
       return cargarDaily().then(function(D){
         var call = D.createFrame($('tlZona'), { iframeStyle: { position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', border: '0' },
-          showLeaveButton: true, showFullscreenButton: true, lang: 'es' });
+          showLeaveButton: true, showFullscreenButton: true, lang: 'es', activeSpeakerMode: false });
         SALA.call = call; SALA.fallo = false;
         call.on('error', function(ev){ fallo(ev && ev.errorMsg); });
         call.on('left-meeting', function(){ if (!SALA.fallo) salido(); });
-        call.on('joined-meeting', function(){ if ((r.participa || SALA.part) === 'chat'){ try { call.setSidebarView('chat'); } catch (e) {} } });
+        call.on('joined-meeting', function(){ try { call.setActiveSpeakerMode(false); } catch (e) {}       // cuadrícula: siempre se ve a Óscar aunque no hable
+          if ((r.participa || SALA.part) === 'chat'){ try { call.setSidebarView('chat'); } catch (e) {} } });
         var p = r.participa || SALA.part;
         return call.join({ url: r.url, token: r.token, startVideoOff: p !== 'camara', startAudioOff: p === 'chat' });
       });
