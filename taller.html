@@ -602,6 +602,9 @@ body{line-height:1.55;background:#f7f9fa}
         $('tlZona').innerHTML = '<div class="sim"><b>Videollamada (simulación de prueba)</b><p>Aquí se abre la videollamada de Daily dentro de esta página. Entras como <b>' + esc(r.nombre) + '</b>, ' + esc(PART[r.participa || SALA.part].toLowerCase()) + '.</p></div>';
         $('tlSalirSim').onclick = salido; return;
       }
+      if (esIOS()){                                                              // iPhone/iPad: la videollamada a pantalla completa (Daily Prebuilt fuera del iframe; dentro, iOS dejaba en negro a los demás)
+        pararSala(); location.href = r.url + '?t=' + encodeURIComponent(r.token); return;
+      }
       return cargarDaily().then(function(D){
         var call = D.createFrame($('tlZona'), { iframeStyle: { position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', border: '0' },
           showLeaveButton: true, showFullscreenButton: true, lang: 'es' });
@@ -622,6 +625,7 @@ body{line-height:1.55;background:#f7f9fa}
       : 'Comprueba la conexión y vuelve a intentarlo.') + ' Si sigue sin ir, escríbenos por WhatsApp al 689 806 987.</p><button class="tl-btn" type="button" id="tlOtra">Volver a intentarlo</button>');
     $('tlOtra').onclick = function(){ SALA.fallo = false; senal(); };
   }
+  function esIOS(){ var u = navigator.userAgent || ''; return /iPad|iPhone|iPod/.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
   function cerrarLlamada(){
     var c = SALA.call; SALA.call = null; if (c){ try { c.destroy(); } catch (e) {} }
     var l = $('tlLlamada'); if (l) l.remove(); document.documentElement.style.overflow = '';
