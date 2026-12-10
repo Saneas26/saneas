@@ -200,6 +200,10 @@ html.navidad .hero-visual{display:flex;flex-direction:column;align-items:flex-st
 }
 @media (hover:hover) and (pointer:fine){.nav-links a:hover{border-bottom-color:var(--teal)}}
 .nav-links a:active{transform:scale(0.97)}
+/* Talleres de Óscar (10/12/2026): primer enlace de la cabecera, con «Nuevo» en naranja. */
+.nav-links a.nav-taller{display:inline-flex;align-items:center;gap:6px;color:#17343c}
+.nav-nuevo{background:#F5862E;color:#17343c;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  padding:3px 7px;border-radius:999px;line-height:1.2}
 @media(max-width:860px){
   /* En el móvil no caben al lado del logo: segunda fila, a lo ancho. */
   body>nav{padding-bottom:0}
@@ -866,6 +870,7 @@ window.addEventListener('pageshow',function(e){if(e.persisted)window.scrollTo(0,
   <div class="regalo-franja" id="regaloFranja" aria-hidden="true"><svg class="navi-brillo b1" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b2" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b3" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b4" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b5" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-brillo b6" viewBox="0 0 10 10"><path d="M5 0 6.1 3.9 10 5 6.1 6.1 5 10 3.9 6.1 0 5 3.9 3.9Z"/></svg><svg class="navi-lazo-cab" viewBox="0 0 70 40" aria-hidden="true"><path d="M34 20C20 2 2 2 4 14c2 10 18 8 30 6zM36 20c14-18 32-18 30-6-2 10-18 8-30 6z" fill="#F5862E" stroke="#ffd9b8" stroke-width="2.4" stroke-linejoin="round"/><circle cx="35" cy="20" r="6.5" fill="#ffd9b8"/></svg></div>
   <div class="nav-izq"><div class="nav-logo saneas">Saneas®</div><button type="button" class="gs-boton" onclick="GrupoSaneas.abrirMenu()" aria-label="Ver las apps del Grupo Saneas"><span class="gs-b-marca">Grupo <b>Saneas</b> &#9656;</span><span class="gs-b-accion">despliega</span></button></div>
   <nav class="nav-links" aria-label="Secciones de Saneas">
+    <a class="nav-taller" href="/taller"><span class="nav-nuevo">Nuevo</span>Talleres</a>
     <a href="#enero">Plaza de enero</a>
     <a href="/instala-app">Instala la APP</a>
     <a href="/academia">La Academia</a>
