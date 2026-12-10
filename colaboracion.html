@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Saneas</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/manrope-200-800-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/quicksand-700-latin.woff2">
+<link rel="stylesheet" href="/assets/legal.css">
+<style>
+/* SANEAS · página PRIVADA de colaboración (10/12/2026). Esto es solo la carcasa: el contenido lo da la edge
+   «colaboracion» con el trozo aleatorio de la URL (#k=…) + el código de 6 cifras. Sin uno de los dos, no se ve nada.
+   Fuera del sitemap y de cualquier enlace. Legible a 60 años; sin scroll lateral a 375 px. */
+html,body{overflow-x:hidden}
+body{line-height:1.6;background:#f3efe8}
+.cb{max-width:680px;margin:0 auto;padding:22px 16px 64px}
+.cb *{overflow-wrap:anywhere}
+.cb-espera{text-align:center;font-size:18px;font-weight:700;padding:40px 10px}
+.cb-acceso{background:#fff;border-radius:22px;padding:28px 22px;text-align:center;margin-top:20px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.cb-acceso h1{font-family:'Quicksand',sans-serif;font-size:28px;line-height:1.25;margin:0 0 10px;color:#17343c}
+.cb-acceso p{font-size:18px;color:#17343c;font-weight:600;margin:0 0 18px}
+.cb-cod{display:block;width:100%;max-width:280px;margin:0 auto;font-family:inherit;font-size:32px;font-weight:800;letter-spacing:8px;text-align:center;padding:14px 10px;border:2px solid #307c8d;border-radius:14px;color:#17343c;background:#fff}
+.cb-cod:focus{outline:3px solid #F5862E;outline-offset:2px}
+.cb-btn{display:block;width:100%;margin-top:18px;background:#F5862E;color:#17343c;border:0;border-radius:16px;padding:18px;font-family:inherit;font-size:21px;font-weight:800;text-align:center;cursor:pointer}
+.cb-btn[disabled]{opacity:.6;cursor:wait}
+.cb-err{color:#a1221a;font-size:17px;font-weight:700;margin-top:14px}
+.cb-cab{text-align:left;margin:6px 0 22px}
+.cb-marca{font-size:15px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#1a5a6a;margin:0 0 4px}
+.cb-cab h1{font-family:'Quicksand',sans-serif;font-size:34px;line-height:1.2;margin:0 0 14px;color:#17343c}
+.cb-cab p{font-size:19px;line-height:1.55;color:#17343c;font-weight:600;margin:0 0 8px}
+.cb-cab .cb-dest{background:#fff;border-left:6px solid #F5862E;border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:800}
+.cb-caja{background:#fff;border-radius:20px;padding:22px 20px;margin:22px 0;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.cb-caja h2,.cb-h2{font-family:'Quicksand',sans-serif;font-size:26px;line-height:1.25;color:#17343c;margin:0 0 12px}
+.cb-h2{margin-top:30px}
+.cb-intro{font-size:18px;color:#17343c;font-weight:600;margin:0 0 14px}
+.cb-lista{list-style:none;padding:0;margin:0}
+.cb-lista li{position:relative;padding:0 0 12px 26px;font-size:18px;line-height:1.55;color:#17343c;font-weight:500}
+.cb-lista li::before{content:'';position:absolute;left:4px;top:10px;width:10px;height:10px;border-radius:50%;background:#3890A4}
+.cb-serv{background:#fff;border-radius:18px;padding:20px;margin:0 0 14px;border-top:6px solid #3890A4;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.cb-serv h3{font-size:21px;line-height:1.3;margin:0 0 8px;color:#17343c}
+.cb-serv p{font-size:18px;line-height:1.55;color:#17343c;margin:0 0 10px;font-weight:500}
+.cb-serv .cb-para{margin:0;background:#eaf5f7;border-radius:12px;padding:10px 14px;font-weight:700;color:#1a5a6a}
+.cb-serv .cb-para b{color:#17343c}
+.cb-claus{list-style:none;padding:0;margin:0}
+.cb-claus li{padding:14px 0;border-top:1px solid #e3e9eb}
+.cb-claus li:first-child{border-top:0;padding-top:4px}
+.cb-claus h3{font-size:19px;line-height:1.35;margin:0 0 6px;color:#17343c;display:flex;align-items:flex-start;gap:10px}
+.cb-claus p{font-size:18px;line-height:1.55;color:#17343c;margin:0 0 0 40px;font-weight:500}
+.cb-n{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#1a5a6a;color:#fff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.cb-form{margin-top:10px}
+.cb-bloque{background:#fff;border-radius:20px;padding:20px;margin:0 0 16px;box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.cb-bloque h3{font-size:21px;line-height:1.3;margin:0 0 10px;color:#17343c}
+.cb-ayuda{font-size:17px;line-height:1.5;color:#1a5a6a;font-weight:700;margin:0 0 14px}
+.cb-f{margin:0 0 16px;border:0;padding:0;min-width:0}
+.cb-f label,.cb-f legend{display:block;font-size:17px;font-weight:700;color:#17343c;margin:0 0 6px;line-height:1.4;padding:0}
+.cb input[type=text],.cb input[type=email],.cb input[type=tel],.cb textarea{display:block;width:100%;max-width:100%;font-family:inherit;font-size:18px;color:#17343c;background:#fbfcfc;border:2px solid #b9c9ce;border-radius:12px;padding:12px 14px;line-height:1.4}
+.cb textarea{resize:vertical;min-height:56px}
+.cb input:focus,.cb textarea:focus{outline:3px solid #F5862E;outline-offset:1px;border-color:#307c8d;background:#fff}
+.cb-ops{display:flex;flex-wrap:wrap;gap:10px}
+.cb .cb-op{display:flex;align-items:center;gap:10px;flex:1 1 140px;min-height:52px;border:2px solid #b9c9ce;border-radius:12px;padding:10px 14px;font-size:17px;font-weight:700;color:#17343c;background:#fbfcfc;cursor:pointer;margin:0 !important}
+.cb .cb-op span{display:block;margin:0;font-size:17px;font-weight:700}
+.cb-rc .cb-op{flex:1 1 128px;padding:10px 12px;gap:8px}
+.cb-rc .cb-op span{white-space:nowrap}
+.cb .cb-largo .cb-op{flex-basis:100%}
+.cb input::placeholder,.cb textarea::placeholder{color:#55666b;opacity:1}
+.cb-op input{width:22px;height:22px;flex:0 0 22px;accent-color:#1a5a6a;margin:0}
+.cb-op:has(input:checked){border-color:#1a5a6a;background:#eaf5f7}
+.cb-rc{padding:14px 0;border-top:1px solid #e3e9eb}
+.cb-rc:first-of-type{border-top:0}
+.cb-rc-t{display:flex;align-items:flex-start;gap:10px;font-size:18px;font-weight:800;color:#17343c;margin:0 0 10px;line-height:1.35}
+.cb-rc textarea{margin-top:10px}
+.cb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cb-rgpd{background:#fff;border-radius:16px;padding:16px 18px;margin:6px 0 16px;border:1px solid #dbe5e8}
+.cb-rgpd h3{font-size:17px;margin:0 0 6px;color:#17343c}
+.cb-rgpd p{font-size:15px;line-height:1.55;color:#17343c;font-weight:500;margin:0}
+.cb-rgpd a{color:#1a5a6a;font-weight:800}
+.cb-falta{background:#fde8e6;color:#8c1d16;border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;margin:0 0 6px}
+.cb-nota{text-align:center;font-size:16px;color:#17343c;font-weight:700;margin-top:10px}
+.cb-hecho{background:#fff;border-radius:22px;padding:30px 22px;text-align:center;margin-top:24px;border-top:8px solid #3890A4}
+.cb-hecho h2{font-family:'Quicksand',sans-serif;font-size:27px;line-height:1.3;margin:0 0 10px;color:#17343c}
+.cb-hecho p{font-size:18px;font-weight:600;color:#17343c;margin:0}
+[hidden]{display:none !important}
+@media (max-width:420px){.cb-cab h1{font-size:30px}.cb-claus p{margin-left:0}.cb-caja,.cb-bloque{padding:18px 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">Saneas<sup>®</sup></a>
+</header>
+
+<main class="cb" id="cb"><div class="cb-espera">Un momento…</div></main>
+
+<script>
+(function(){
+  var SB = 'https://uisrxztowgdpkxeuznfh.supabase.co', CLAVE = 'sb_publishable_8ybOGHnn9rsMDf57mx-Igw_AVvWK30D';
+  var caja = document.getElementById('cb');
+  var k = (new URLSearchParams((location.hash || '').replace(/^#/, '')).get('k') || '').trim();
+  var codigo = '';
+  var BORR = 'saneas_cb_borrador';
+
+  function pedir(cuerpo){
+    return fetch(SB + '/functions/v1/colaboracion', { method: 'POST',
+      headers: { 'apikey': CLAVE, 'Authorization': 'Bearer ' + CLAVE, 'Content-Type': 'application/json' },
+      body: JSON.stringify(cuerpo) }).then(function(r){ return r.json(); });
+  }
+  function noExiste(){
+    caja.innerHTML = '<div class="cb-acceso"><h1>Esta página no existe</h1><p>Revisa el enlace que te han mandado.</p></div>';
+  }
+  if (!k) { noExiste(); return; }
+
+  function pantallaCodigo(msg){
+    caja.innerHTML = '<form class="cb-acceso" id="cbAcceso" novalidate>'
+      + '<h1>Propuesta de colaboración</h1>'
+      + '<p><label for="cbCod">Escribe el código de 6 cifras que te ha dado Óscar.</label></p>'
+      + '<input class="cb-cod" id="cbCod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">'
+      + '<button class="cb-btn" type="submit" id="cbEntrar">Entrar</button>'
+      + '<p class="cb-err" id="cbErr" role="alert"' + (msg ? '' : ' hidden') + '>' + (msg || '') + '</p>'
+      + '</form>';
+    var inp = document.getElementById('cbCod');
+    inp.addEventListener('input', function(){ inp.value = inp.value.replace(/\D/g, '').slice(0, 6); });
+    document.getElementById('cbAcceso').addEventListener('submit', function(e){
+      e.preventDefault();
+      var c = inp.value.replace(/\D/g, '');
+      var err = document.getElementById('cbErr'), b = document.getElementById('cbEntrar');
+      if (c.length !== 6) { err.textContent = 'El código tiene 6 cifras.'; err.hidden = false; return; }
+      b.disabled = true; b.textContent = 'Abriendo…';
+      abrir(c, function(msg){ b.disabled = false; b.textContent = 'Entrar'; err.textContent = msg; err.hidden = false; });
+    });
+    setTimeout(function(){ try { inp.focus(); } catch (e) {} }, 50);
+  }
+
+  function abrir(c, mal){
+    pedir({ accion: 'abrir', k: k, codigo: c }).then(function(r){
+      if (r && r.ok) { codigo = c; try { sessionStorage.setItem('saneas_cb_c', c); } catch (e) {} pintar(r); return; }
+      try { sessionStorage.removeItem('saneas_cb_c'); } catch (e) {}
+      if (r && r.error === 'no') { noExiste(); return; }
+      if (r && r.error === 'espera') { mal('Se han probado varios códigos seguidos. Por seguridad, espera ' + (r.minutos || 15) + ' minutos y vuelve a probar.'); return; }
+      mal('Ese código no es correcto. Revísalo o pídeselo otra vez a Óscar.');
+    }).catch(function(){ mal('No hay conexión. Vuelve a probar en un momento.'); });
+  }
+
+  function leerForm(f){
+    var d = {};
+    Array.prototype.forEach.call(f.elements, function(el){
+      if (!el.name) return;
+      if (el.type === 'radio') { if (el.checked) d[el.name] = el.value; return; }
+      d[el.name] = el.value;
+    });
+    return d;
+  }
+  function guardarBorrador(f){ try { localStorage.setItem(BORR, JSON.stringify(leerForm(f))); } catch (e) {} }
+  function ponerBorrador(f){
+    var d; try { d = JSON.parse(localStorage.getItem(BORR) || 'null'); } catch (e) {}
+    if (!d) return;
+    Array.prototype.forEach.call(f.elements, function(el){
+      if (!el.name || !(el.name in d)) return;
+      if (el.type === 'radio') el.checked = (el.value === d[el.name]); else el.value = d[el.name];
+    });
+  }
+
+  function pintar(r){
+    document.title = (r.titulo || 'Propuesta') + ' · Saneas';
+    caja.innerHTML = r.html;
+    window.scrollTo(0, 0);
+    var f = document.getElementById('cbForm'); if (!f) return;
+    ponerBorrador(f);
+    f.addEventListener('input', function(){ guardarBorrador(f); });
+    f.addEventListener('change', function(){ guardarBorrador(f); });
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var d = leerForm(f), falta = document.getElementById('cbFalta'), err = document.getElementById('cbError'), b = document.getElementById('cbEnviar');
+      falta.hidden = true; err.hidden = true;
+      if (!(d.nombre || '').trim() || (!(d.email || '').trim() && !(d.telefono || '').trim())) {
+        falta.hidden = false; falta.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+      }
+      b.disabled = true; b.textContent = 'Enviando…';
+      pedir({ accion: 'enviar', k: k, codigo: codigo, datos: d }).then(function(r){
+        if (r && r.ok) {
+          try { localStorage.removeItem(BORR); } catch (e) {}
+          f.hidden = true;
+          var h = document.getElementById('cbHecho'); h.hidden = false; h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        throw new Error((r && r.error) || 'fallo');
+      }).catch(function(){
+        b.disabled = false; b.textContent = 'Enviar a Óscar';
+        err.hidden = false; err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
+
+  var guardado = ''; try { guardado = sessionStorage.getItem('saneas_cb_c') || ''; } catch (e) {}
+  if (/^\d{6}$/.test(guardado)) abrir(guardado, function(msg){ pantallaCodigo(); });
+  else pantallaCodigo();
+})();
+</script>
+</body>
+</html>
