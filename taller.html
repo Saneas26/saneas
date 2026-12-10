@@ -99,6 +99,53 @@ body{line-height:1.55;background:#f7f9fa}
 .tl-num.peq .val{font-size:21px}
 .tl-paso{background:#fff4e0;border:2px solid #F5862E;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:17.5px;font-weight:700;color:#17343c;line-height:1.5}
 .tl-btn.wa{background:#1a5a6a;color:#fff}
+/* 10/12: la sala del taller DENTRO de saneas.es/taller (Daily). Código → «el salón» con 12 butacas → videollamada. */
+.tl-entrar{background:#fff;border:2px solid #307c8d;border-radius:18px;padding:18px;margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.tl-entrar p{margin:0;flex:1 1 190px;font-size:17.5px;font-weight:700;color:#17343c;line-height:1.45}
+.tl-entrar p b{display:block;font-size:19.5px;color:#1a5a6a}
+.tl-entrar .tl-btn{margin:0;flex:1 1 170px;background:#1a5a6a;color:#fff;padding:16px}
+.tl-sala{background:#fff;border:1px solid #dbe5e8;border-radius:20px;padding:22px 18px;margin-top:16px}
+.tl-sala h2{font-size:26px;line-height:1.25;margin:0 0 10px;color:#1a5a6a}
+.tl-sala p{font-size:18px;line-height:1.55;font-weight:600;color:#17343c;margin:0 0 12px}
+.tl-cod{width:100%;box-sizing:border-box;font-family:inherit;font-size:32px;font-weight:800;letter-spacing:.3em;text-align:center;text-transform:uppercase;color:#17343c;border:2px solid #b9c9cd;border-radius:14px;padding:14px 8px 14px calc(8px + .3em);background:#fff}
+.tl-cod:focus{outline:none;border-color:#307c8d;box-shadow:0 0 0 3px rgba(48,124,141,.2)}
+.tl-volver{display:inline-block;margin-top:14px;font-size:17px;font-weight:800;color:#1a5a6a;background:none;border:0;padding:8px 0;cursor:pointer;font-family:inherit;text-decoration:underline}
+.tl-aviso{font-size:16.5px !important;color:#3a5a64 !important}
+.tl-salon-cab{background:#eef7f9;border-radius:16px;padding:16px;margin:0 0 16px}
+.tl-salon-cab p{margin:0}
+.tl-salon-cab .hora{font-size:19px;font-weight:800;color:#17343c;line-height:1.45}
+.tl-oscar{display:flex;align-items:center;gap:10px;margin-top:10px !important;font-size:17px !important;font-weight:800 !important;color:#3a5a64 !important}
+.tl-oscar i{width:14px;height:14px;border-radius:50%;background:#c9d7db;flex:none}
+.tl-oscar.si{color:#1d5a37 !important}.tl-oscar.si i{background:#2f8a57;box-shadow:0 0 0 4px rgba(47,138,87,.2)}
+.tl-butacas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin:6px 0 4px}
+@media (min-width:480px){.tl-butacas{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tl-but{text-align:center;border-radius:14px;padding:8px 4px 10px;border:2px solid transparent;min-width:0}
+.tl-but svg{width:64px;height:56px;display:block;margin:0 auto 4px}
+.tl-but .res,.tl-but .br,.tl-but .asi{fill:#e6eced;stroke:#b9c9cd;stroke-width:2}
+.tl-but .pata{stroke:#b9c9cd;stroke-width:3;stroke-linecap:round}
+.tl-but .nom{display:block;font-size:16.5px;font-weight:800;color:#8a9a9f;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-but.luz .res,.tl-but.luz .br,.tl-but.luz .asi{fill:#FBC08E;stroke:#E0731B}
+.tl-but.luz .pata{stroke:#E0731B}
+.tl-but.luz svg{filter:drop-shadow(0 0 7px rgba(245,134,46,.55))}
+.tl-but.luz .nom{color:#17343c}
+.tl-but.ida .res,.tl-but.ida .br,.tl-but.ida .asi{fill:#f3e6da;stroke:#d9b897}
+.tl-but.ida .nom{color:#6b7c81}
+.tl-but.tuya{border-color:#307c8d;background:#eef7f9}
+.tl-but .tu{display:inline-block;margin-top:4px;font-size:14px;font-weight:800;color:#fff;background:#1a5a6a;border-radius:999px;padding:2px 8px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.tl-but svg{transition:filter .6s ease}.tl-but .res,.tl-but .br,.tl-but .asi{transition:fill .6s ease,stroke .6s ease}}
+.tl-cuenta{font-size:17px !important;color:#3a5a64 !important;text-align:center;margin:10px 0 0 !important}
+.tl-como{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #dbe5e8;margin-top:16px;padding-top:12px;font-size:17px;font-weight:700;color:#17343c}
+.tl-como button{font-family:inherit;font-size:16.5px;font-weight:800;color:#1a5a6a;background:#fff;border:2px solid #307c8d;border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer}
+.en-sala #tlCarga,.en-sala #tlCaja,.en-sala #tlTodo,.en-sala #tlEntrarBox{display:none !important}
+.tl-red{font-size:15.5px !important;color:#8a1c1c !important;font-weight:700 !important}
+#tlLlamada{position:fixed;inset:0;z-index:1000;background:#10323a;display:flex;flex-direction:column;height:100vh;height:100dvh}
+#tlLlamada .bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#fff;font-size:16px;font-weight:800}
+#tlLlamada .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tlLlamada .zona{flex:1;position:relative;min-height:0}
+#tlLlamada .sim{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#eaf5f7;gap:14px}
+#tlLlamada .sim b{font-size:24px;color:#fff}
+#tlLlamada .sim p{font-size:18px;line-height:1.5;margin:0;max-width:420px}
+#tlLlamada .salir{font-family:inherit;font-size:16px;font-weight:800;color:#17343c;background:#F5862E;border:0;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -119,6 +166,14 @@ body{line-height:1.55;background:#f7f9fa}
     <p id="tlSub">Un taller en línea de una hora con Óscar, de Saneas. Para aprender a comer con más calma, también cuando sales y cuando duermes mal.</p>
     </div>
   </section>
+
+  <section id="tlEntrarBox" class="tl-entrar" aria-label="Entrar al taller">
+    <p><b>¿Ya tienes tu plaza?</b>El día del taller, entra aquí con tu código.</p>
+    <button class="tl-btn" type="button" id="tlEntrarBtn">Entrar al taller</button>
+  </section>
+
+  <!-- La sala: código → el salón (butacas) → videollamada -->
+  <section id="tlSala" class="tl-sala oculto" aria-live="polite"></section>
 
   <div id="tlCarga" class="tl-ok"><div class="tl-espera"><div class="tl-rueda"></div>Cargando el taller…</div></div>
 
@@ -156,7 +211,7 @@ body{line-height:1.55;background:#f7f9fa}
     <form id="tlForm" class="tl-info" novalidate>
       <h2>Reserva tu plaza</h2>
       <div class="tl-campo"><label for="f_nombre">Nombre y apellidos</label><input id="f_nombre" autocomplete="name" maxlength="120"></div>
-      <div class="tl-campo"><label for="f_email">Correo electrónico</label><input id="f_email" type="email" autocomplete="email" maxlength="120" placeholder="tucorreo@email.com"><small>Aquí te llegará el enlace del taller.</small></div>
+      <div class="tl-campo"><label for="f_email">Correo electrónico</label><input id="f_email" type="email" autocomplete="email" maxlength="120" placeholder="tucorreo@email.com"><small>Aquí te llegará tu código para entrar al taller.</small></div>
       <div class="tl-campo"><label for="f_tel">WhatsApp</label><input id="f_tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"><small>Solo por si tenemos que avisarte de algo.</small></div>
       <label class="tl-check"><input type="checkbox" id="f_acepto"><span>Tengo 18 años o más y acepto las <a href="#tlCond">condiciones del taller</a> y la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
       <fieldset class="tl-medios">
@@ -183,7 +238,7 @@ body{line-height:1.55;background:#f7f9fa}
         <li>Las inscripciones se cierran el <span class="vCierre">lunes 18 de enero</span>. Si para entonces no hay <span class="vMin">10</span> personas, el taller pasa a una nueva fecha y tu plaza queda guardada. Te avisamos por correo y por WhatsApp.</li>
         <li>Si el taller cambia de fecha no pierdes el dinero: tu plaza sigue valiendo para la nueva fecha. Si en un plazo de dos meses no llegásemos a <span class="vMin">10</span> asistentes, se devuelve el dinero a cada participante, o Saneas asume el coste que falte y da el taller igualmente.</li>
         <li>Una plaza por correo. Si quieres venir con alguien, que se apunte con su propio correo.</li>
-        <li>El enlace de la videollamada te llega por correo el día antes.</li>
+        <li>Con la confirmación te llega tu código personal. El día del taller entras aquí, en saneas.es/taller, con ese código.</li>
         <li>El taller no se graba ni se emite en ninguna otra parte.</li>
         <li>Es un taller para aprender, en grupo. No es una consulta individual ni sustituye a tu médico.</li>
         <li>Precio: <span class="vPrecio">10 €</span> por persona.</li>
@@ -195,7 +250,7 @@ body{line-height:1.55;background:#f7f9fa}
       <details><summary>¿Tengo que ser cliente de Saneas?</summary><p>No. Está abierto a cualquier persona mayor de 18 años.</p></details>
       <details><summary>¿Tengo que poner la cámara o hablar?</summary><p>No. Tienes tres opciones: videollamada con cámara, solo audio o escribir por el chat, como tú prefieras. De cualquiera de las tres formas participas en el taller. Y nadie tiene que contar nada personal: con escuchar basta.</p></details>
       <details><summary>¿Se graba?</summary><p>No. El taller no se graba ni se emite en ninguna otra parte: es totalmente privado y solo se benefician quienes asisten.</p></details>
-      <details><summary>¿Qué necesito para conectarme?</summary><p>Un móvil, una tableta o un ordenador con internet. El día antes te mandamos el enlace por correo: a la hora, lo pulsas y entras. Con auriculares se oye mejor.</p></details>
+      <details><summary>¿Qué necesito para conectarme?</summary><p>Un móvil, una tableta o un ordenador con internet. Con la confirmación te llega tu código, y el día antes te lo recordamos. Desde media hora antes entras aquí, en saneas.es/taller, con ese código: sin instalar nada. Con auriculares se oye mejor.</p></details>
       <details><summary>¿Y si no llegáis a <span class="vMin">10</span> personas?</summary><p>Si cuando se cierran las inscripciones no hay <span class="vMin">10</span> personas, pasamos el taller a una nueva fecha y tu plaza queda guardada: no pierdes el dinero, solo cambiamos la fecha. Si en un plazo de dos meses, aunque nunca ha ocurrido, no llegásemos a <span class="vMin">10</span> asistentes, se devuelve el dinero a cada participante, o Saneas asume el coste que falte y da el taller igualmente.</p></details>
     </section>
   </div>
@@ -213,7 +268,7 @@ body{line-height:1.55;background:#f7f9fa}
 </footer>
 
 <script>
-/* SANEAS · /taller (10/12/2026) · v2: formas de pago (Bizum, transferencia, PayPal, tarjeta SumUp; Mollie la última). Pago a mano → reserva «pendiente_manual» 48 h + datos + justificante por WhatsApp. Todo por la edge «taller»: {accion:'info'} → formulario → {accion:'crear'} → Mollie (pago único)
+/* SANEAS · /taller (10/12/2026) · v3: la sala del taller aquí mismo (código → «el salón» con butacas → videollamada de Daily). v2: formas de pago (Bizum, transferencia, PayPal, tarjeta SumUp; Mollie la última). Pago a mano → reserva «pendiente_manual» 48 h + datos + justificante por WhatsApp. Todo por la edge «taller»: {accion:'info'} → formulario → {accion:'crear'} → Mollie (pago único)
    → vuelve a /taller?plaza=… → {accion:'estado'}. Apagado (config.talleres_activo=false) → «Ahora no hay ningún taller abierto». */
 (function(){
   var SB = 'https://uisrxztowgdpkxeuznfh.supabase.co';
@@ -357,7 +412,7 @@ body{line-height:1.55;background:#f7f9fa}
     function f(iso){ return new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
     var txt = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Saneas//Taller//ES','BEGIN:VEVENT','UID:taller-' + Date.now() + '@saneas.es',
       'DTSTAMP:' + f(new Date().toISOString()), 'DTSTART:' + f(r.inicio), 'DTEND:' + f(r.fin),
-      'SUMMARY:Taller «' + r.titulo + '» con Óscar (Saneas)', 'DESCRIPTION:En línea. El enlace te llega por correo el día antes.',
+      'SUMMARY:Taller «' + r.titulo + '» con Óscar (Saneas)', 'DESCRIPTION:En línea. Entra en saneas.es/taller con tu código' + (r.codigo ? ' ' + r.codigo : '') + ' (desde media hora antes).',
       'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Taller de Saneas','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'taller-saneas.ics';
     document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 500);
@@ -383,7 +438,8 @@ body{line-height:1.55;background:#f7f9fa}
       if (!r || !r.ok) return caja('<h2>No encontramos esta reserva</h2><p>Si has pagado, escríbenos y lo miramos al momento.</p>' + waBtn('Escríbenos por WhatsApp', 'Hola, he pagado el taller y no me aparece la plaza.'));
       if (r.estado === 'pagada'){
         caja('<h2>Ya tienes tu plaza</h2><p>Gracias, ' + esc(r.nombre) + '. Te esperamos el <b>' + esc(r.fecha_larga) + '</b> a las <b>' + esc(r.hora_madrid) + ', hora de Madrid</b> (' + esc(r.hora_canarias) + ' en Canarias).</p>'
-          + '<p>Te hemos mandado la confirmación a ' + esc(r.email) + '. El enlace para entrar te llega el día antes.</p>'
+          + (r.codigo ? '<div class="tl-num" style="text-align:center"><div class="eti">Tu código para entrar</div><div class="val" style="letter-spacing:.25em">' + esc(r.codigo) + '</div><p class="nota">El día del taller, entra aquí con este código desde media hora antes.</p></div>' : '')
+          + '<p>Te hemos mandado la confirmación a ' + esc(r.email) + (r.codigo ? ', con tu código.' : '. Tu código para entrar te llega por correo.') + '</p>'
           + '<button class="tl-btn sec" type="button" id="tlCal">Añadir a mi calendario</button>');
         $('tlCal').onclick = function(){ ics(r); };
         try { history.replaceState(null, '', '/taller'); } catch (e) {}
@@ -408,6 +464,176 @@ body{line-height:1.55;background:#f7f9fa}
         + (r.checkoutUrl ? '<a class="tl-btn" href="' + esc(r.checkoutUrl) + '">Terminar el pago</a>' : '') + waBtn('Escríbenos por WhatsApp', 'Hola, tengo una duda con el pago del taller.'));
     }
   }
+
+  /* ── La sala del taller (10/12/2026) · Daily dentro de saneas.es/taller ──
+     Código (6 caracteres) → {accion:'sala'} cada 4 s (butacas y estado) → cuando Óscar pulsa «Empezar» (sala «en_curso»)
+     → {accion:'unirse'} → token de Daily → videollamada aquí mismo (daily-js / Prebuilt, en español). */
+  var SALA = { cod: null, part: 'camara', t: null, timer: null, fallos: 0, call: null, dentro: false, sim: false };
+  var PART = { camara: 'Con cámara', audio: 'Solo audio', chat: 'Solo chat (escuchar y escribir)' };
+  var PART_TXT = { camara: 'Te ven y te oyen. Puedes apagarla cuando quieras.', audio: 'Te oyen, pero no te ven.', chat: 'Escuchas y escribes. Ni te ven ni te oyen.' };
+  var SERR = { codigo: 'Ese código no es correcto. Lo tienes en el correo de confirmación: son 6 letras y números.',
+    muchos_intentos: 'Has probado varios códigos seguidos. Espera unos minutos y vuelve a intentarlo.',
+    sin_daily: 'La sala aún no está preparada. Vuelve a intentarlo en unos minutos o escríbenos por WhatsApp al 689 806 987.',
+    cancelado: 'Este taller se ha cancelado. Te hemos escrito por correo con lo que pasa con tu plaza.' };
+  function guarda(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  function lee(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function vistaSala(html){
+    document.body.classList.add('en-sala');
+    var x = $('tlSala'); x.innerHTML = html; x.classList.remove('oculto');
+  }
+  function opcionesHTML(sel){
+    return '<fieldset class="tl-medios"><legend>¿Cómo quieres estar?</legend>' + ['camara', 'audio', 'chat'].map(function(k){
+      return '<label class="tl-medio' + (k === 'camara' ? ' grande' : '') + '"><input type="radio" name="part" value="' + k + '"' + (k === sel ? ' checked' : '') + '><div><b>' + PART[k] + '</b><span>' + PART_TXT[k] + '</span></div></label>';
+    }).join('') + '</fieldset>';
+  }
+  function partElegida(){ var x = document.querySelector('input[name="part"]:checked'); return x ? x.value : 'camara'; }
+  function abrirEntrar(msg){
+    pararSala();
+    vistaSala('<h2>Entrar al taller</h2><p>Escribe tu código. Lo tienes en el correo de confirmación.</p>'
+      + '<form id="tlCodForm" novalidate>'
+      + '<input id="tlCod" aria-label="Tu código" class="tl-cod" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="······" value="' + esc(lee('tlCodigo') || '') + '">'
+      + opcionesHTML(lee('tlPart') || 'camara')
+      + '<p class="tl-aviso" style="margin-top:14px">Lo podrás cambiar también dentro del taller.</p>'
+      + '<div id="tlCodErr" class="tl-err' + (msg ? '' : ' oculto') + '" role="alert">' + esc(msg || '') + '</div>'
+      + '<button class="tl-btn" type="submit" id="tlCodBtn">Entrar al salón</button></form>'
+      + '<button class="tl-volver" type="button" id="tlVolver">Volver a la página del taller</button>');
+    $('tlVolver').onclick = volverPagina;
+    $('tlCod').addEventListener('input', function(){ var v = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v !== this.value) this.value = v; });
+    $('tlCodForm').addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var c = $('tlCod').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (c.length !== 6) return codErr('El código tiene 6 letras y números. Revísalo en el correo de confirmación.');
+      SALA.cod = c; SALA.part = partElegida(); guarda('tlPart', SALA.part);
+      var b = $('tlCodBtn'); b.disabled = true; b.textContent = 'Entrando…';
+      edge({ accion: 'sala', codigo: c, participa: SALA.part }).then(function(r){
+        b.disabled = false; b.textContent = 'Entrar al salón';
+        if (r && r.ok){ guarda('tlCodigo', c); return pintarSalon(r); }
+        if (r && r.error === 'pronto') return pronto(r);
+        if (r && r.error === 'terminado') return terminado(r);
+        if (r && r.error === 'codigo') guarda('tlCodigo', null);
+        codErr(SERR[r && r.error] || 'No se ha podido entrar. Inténtalo otra vez en un momento.');
+      }).catch(function(){ b.disabled = false; b.textContent = 'Entrar al salón'; codErr('No hay conexión. Inténtalo otra vez en un momento.'); });
+    });
+    try { window.scrollTo(0, $('tlSala').offsetTop - 70); } catch (e) {}
+  }
+  function codErr(t){ var e = $('tlCodErr'); if (!e) return; e.textContent = t; e.classList.remove('oculto'); }
+  function volverPagina(){ pararSala(); location.href = '/taller' + (PRUEBA ? '?prueba=' + encodeURIComponent(PRUEBA) : ''); }
+  function pronto(r){
+    vistaSala('<h2>Aún es pronto' + (r.nombre ? ', ' + esc(r.nombre) : '') + '</h2>'
+      + '<p>El taller «' + esc(r.titulo) + '» es el <b>' + esc(r.fecha_larga) + '</b> a las <b>' + esc(r.hora_madrid) + ', hora de Madrid</b> (' + esc(r.hora_canarias) + ' en Canarias).</p>'
+      + '<p>El salón abre media hora antes: a las <b>' + esc(r.abre_madrid) + '</b> (' + esc(r.abre_canarias) + ' en Canarias). Vuelve entonces con tu código.</p>'
+      + '<button class="tl-volver" type="button" id="tlVolver">Volver a la página del taller</button>');
+    $('tlVolver').onclick = volverPagina;
+  }
+  function terminado(r){
+    pararSala(); cerrarLlamada();
+    vistaSala('<h2>El taller ha terminado</h2><p>Gracias por venir a «' + esc(r.titulo || (SALA.t && SALA.t.titulo) || 'el taller') + '». Si te ha quedado alguna duda, escríbenos.</p>'
+      + waBtn('Escríbenos por WhatsApp', 'Hola, he estado en el taller y tengo una duda.')
+      + '<button class="tl-volver" type="button" id="tlVolver">Volver a la página del taller</button>');
+    $('tlVolver').onclick = volverPagina;
+  }
+  var SILLA = '<svg viewBox="0 0 64 56" aria-hidden="true"><path class="res" d="M15 4h34a6 6 0 0 1 6 6v20H9V10a6 6 0 0 1 6-6z"/><rect class="br" x="2" y="22" width="13" height="24" rx="5"/><rect class="br" x="49" y="22" width="13" height="24" rx="5"/><rect class="asi" x="13" y="30" width="38" height="14" rx="4"/><path class="pata" d="M9 47v6M55 47v6"/></svg>';
+  function pintarSalon(r){
+    SALA.t = r; SALA.sim = !!r.simulado; SALA.fallos = 0;
+    if (r.modo === 'test') $('tlPrueba').classList.remove('oculto');
+    if (r.sala === 'en_curso') return unirse();
+    var por = {}; (r.butacas || []).forEach(function(b){ por[b.n] = b; });
+    var max = Math.max(r.plazas_max || 12, (r.butacas || []).reduce(function(m, b){ return Math.max(m, b.n); }, 0));
+    var hay = (r.butacas || []).filter(function(b){ return b.presente; }).length;
+    var h = '';
+    for (var n = 1; n <= max; n++){
+      var b = por[n], cls = 'tl-but' + (b ? (b.presente ? ' luz' : ' ida') : '') + (b && b.tuya ? ' tuya' : '');
+      h += '<div class="' + cls + '">' + SILLA + '<span class="nom">' + (b ? esc(b.nombre) : '&nbsp;') + '</span>' + (b && b.tuya ? '<span class="tu">Tu butaca</span>' : '') + '</div>';
+    }
+    var ya = $('tlButacas');
+    if (ya){ ya.innerHTML = h; $('tlCuenta').textContent = cuenta(hay, max); var o = $('tlOsc'); o.className = 'tl-oscar' + (r.oscar ? ' si' : ''); o.lastChild.textContent = r.oscar ? 'Óscar ya está en la sala. Enseguida empezamos.' : 'Óscar todavía no ha abierto la sala.'; $('tlPartTxt').textContent = PART[SALA.part]; $('tlRed').classList.add('oculto'); return seguir(4000); }
+    vistaSala('<h2>El salón</h2>'
+      + '<div class="tl-salon-cab"><p class="hora">El taller empieza a las ' + esc(r.hora_madrid) + ' (' + esc(r.hora_canarias) + ' en Canarias). Óscar abrirá la sala.</p>'
+      + '<p id="tlOsc" class="tl-oscar' + (r.oscar ? ' si' : '') + '"><i></i><span>' + (r.oscar ? 'Óscar ya está en la sala. Enseguida empezamos.' : 'Óscar todavía no ha abierto la sala.') + '</span></p></div>'
+      + '<div id="tlButacas" class="tl-butacas" aria-label="Butacas del salón">' + h + '</div>'
+      + '<p id="tlCuenta" class="tl-cuenta">' + cuenta(hay, max) + '</p>'
+      + '<p style="margin-top:16px">Hola, ' + esc(r.nombre) + '. <b>No tienes que hacer nada más:</b> cuando Óscar empiece, entrarás tú solo al taller. Deja esta página abierta.</p>'
+      + '<p class="tl-aviso">Si vas con cámara o con audio, el navegador te pedirá permiso para la cámara o el micrófono: pulsa «Permitir».</p>'
+      + '<div class="tl-como"><span>Vas a estar: <b id="tlPartTxt">' + PART[SALA.part] + '</b></span><button type="button" id="tlCambiar">Cambiar</button></div>'
+      + '<div id="tlCambio" class="oculto">' + opcionesHTML(SALA.part) + '</div>'
+      + '<p id="tlRed" class="tl-red oculto">Sin conexión. Reintentando…</p>');
+    $('tlCambiar').onclick = function(){ $('tlCambio').classList.toggle('oculto'); };
+    [].forEach.call(document.querySelectorAll('input[name="part"]'), function(x){ x.addEventListener('change', function(){
+      SALA.part = partElegida(); guarda('tlPart', SALA.part); $('tlPartTxt').textContent = PART[SALA.part]; $('tlCambio').classList.add('oculto'); seguir(0); }); });
+    try { window.scrollTo(0, $('tlSala').offsetTop - 70); } catch (e) {}
+    seguir(4000);
+  }
+  function cuenta(hay, max){ return hay === 0 ? 'Todavía no ha llegado nadie.' : hay === 1 ? 'Ya hay 1 persona en el salón, de ' + max + '.' : 'Ya estáis ' + hay + ' en el salón, de ' + max + '.'; }
+  function pararSala(){ if (SALA.timer) clearTimeout(SALA.timer); SALA.timer = null; }
+  function seguir(ms){ pararSala(); SALA.timer = setTimeout(senal, ms); }
+  function senal(){
+    if (!SALA.cod) return;
+    edge({ accion: 'sala', codigo: SALA.cod, participa: SALA.part }).then(function(r){
+      if (r && r.ok){ SALA.fallos = 0; if (SALA.dentro){ SALA.t = r; return seguir(15000); } return pintarSalon(r); }
+      if (r && r.error === 'terminado') return terminado(r);
+      if (r && r.error === 'codigo') return abrirEntrar(SERR.codigo);
+      if (r && SERR[r.error] && r.error !== 'muchos_intentos') return abrirEntrar(SERR[r.error]);
+      throw new Error('sala');
+    }).catch(function(){ SALA.fallos++; var x = $('tlRed'); if (x && !SALA.dentro) x.classList.remove('oculto'); seguir(Math.min(4000 + SALA.fallos * 2000, 15000)); });
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && SALA.cod && SALA.timer) seguir(0); });
+
+  /* La videollamada: Daily Prebuilt dentro de esta página (o, en pruebas sin clave de Daily, una simulación). */
+  function cargarDaily(){
+    return new Promise(function(ok, ko){
+      if (window.DailyIframe || window.Daily) return ok(window.DailyIframe || window.Daily);
+      var sc = document.createElement('script'); sc.src = 'https://unpkg.com/@daily-co/daily-js'; sc.crossOrigin = 'anonymous';
+      sc.onload = function(){ (window.DailyIframe || window.Daily) ? ok(window.DailyIframe || window.Daily) : ko(new Error('daily')); };
+      sc.onerror = function(){ ko(new Error('daily')); }; document.head.appendChild(sc);
+    });
+  }
+  function unirse(){
+    if (SALA.dentro) return;
+    SALA.dentro = true; pararSala();
+    vistaSala('<div class="tl-espera"><div class="tl-rueda"></div>Óscar ha empezado. Entrando al taller…</div>');
+    edge({ accion: 'unirse', codigo: SALA.cod }).then(function(r){
+      if (!r || !r.ok){ SALA.dentro = false; if (r && r.error === 'sin_daily') return abrirEntrar(SERR.sin_daily); return seguir(3000); }
+      var titulo = (SALA.t && SALA.t.titulo) || 'Taller';
+      document.body.insertAdjacentHTML('beforeend', '<div id="tlLlamada" role="dialog" aria-label="Videollamada del taller"><div class="bar"><span>' + esc(titulo) + ' · en directo</span>'
+        + (r.simulado ? '<button class="salir" type="button" id="tlSalirSim">Salir</button>' : '') + '</div><div class="zona" id="tlZona"></div></div>');
+      document.documentElement.style.overflow = 'hidden';
+      seguir(15000);                                                             // la butaca sigue encendida mientras estás dentro
+      if (r.simulado){
+        $('tlZona').innerHTML = '<div class="sim"><b>Videollamada (simulación de prueba)</b><p>Aquí se abre la videollamada de Daily dentro de esta página. Entras como <b>' + esc(r.nombre) + '</b>, ' + esc(PART[r.participa || SALA.part].toLowerCase()) + '.</p></div>';
+        $('tlSalirSim').onclick = salido; return;
+      }
+      return cargarDaily().then(function(D){
+        var call = D.createFrame($('tlZona'), { iframeStyle: { position: 'absolute', top: '0', left: '0', width: '100%', height: '100%', border: '0' },
+          showLeaveButton: true, showFullscreenButton: true, lang: 'es' });
+        SALA.call = call; SALA.fallo = false;
+        call.on('error', function(ev){ fallo(ev && ev.errorMsg); });
+        call.on('left-meeting', function(){ if (!SALA.fallo) salido(); });
+        call.on('joined-meeting', function(){ if ((r.participa || SALA.part) === 'chat'){ try { call.setSidebarView('chat'); } catch (e) {} } });
+        var p = r.participa || SALA.part;
+        return call.join({ url: r.url, token: r.token, startVideoOff: p !== 'camara', startAudioOff: p === 'chat' });
+      });
+    }).catch(function(e){ fallo(e && e.errorMsg); });
+  }
+  function fallo(m){
+    if (SALA.fallo && !$('tlLlamada')) return;
+    SALA.fallo = true; cerrarLlamada(); SALA.dentro = false; pararSala();
+    vistaSala('<h2>No se ha podido abrir la videollamada</h2><p>' + (/account|payment|exp|not-allowed|nbf/i.test(String(m || '')) ? 'La sala aún no está preparada. Vuelve a intentarlo en unos minutos.'
+      : 'Comprueba la conexión y vuelve a intentarlo.') + ' Si sigue sin ir, escríbenos por WhatsApp al 689 806 987.</p><button class="tl-btn" type="button" id="tlOtra">Volver a intentarlo</button>');
+    $('tlOtra').onclick = function(){ SALA.fallo = false; senal(); };
+  }
+  function cerrarLlamada(){
+    var c = SALA.call; SALA.call = null; if (c){ try { c.destroy(); } catch (e) {} }
+    var l = $('tlLlamada'); if (l) l.remove(); document.documentElement.style.overflow = '';
+  }
+  function salido(){
+    cerrarLlamada(); SALA.dentro = false; pararSala();
+    vistaSala('<h2>Has salido del taller</h2><p>Si ha sido sin querer, vuelve a entrar: tu butaca sigue siendo tuya.</p><button class="tl-btn" type="button" id="tlOtra">Volver a entrar</button>'
+      + '<button class="tl-volver" type="button" id="tlVolver">Volver a la página del taller</button>');
+    $('tlOtra').onclick = function(){ senal(); };
+    $('tlVolver').onclick = volverPagina;
+  }
+  $('tlEntrarBtn').onclick = function(){ abrirEntrar(); };
+  if (QS.has('entrar') || location.hash === '#entrar') { abrirEntrar(); }
 
   var plaza = QS.get('plaza');
   if (plaza && /^[0-9a-f-]{36}$/i.test(plaza)) { vuelta(plaza); return; }
