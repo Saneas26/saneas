@@ -617,6 +617,7 @@ body{line-height:1.55;background:#f7f9fa}
   function fallo(m){
     if (SALA.fallo && !$('tlLlamada')) return;
     SALA.fallo = true; cerrarLlamada(); SALA.dentro = false; pararSala();
+    if (SALA.cod) edge({ accion: 'sala', codigo: SALA.cod }).then(function(r){ if (r && r.error === 'terminado') terminado(r); }).catch(function(){});   // ¿lo ha cerrado Óscar? → «El taller ha terminado»
     vistaSala('<h2>No se ha podido abrir la videollamada</h2><p>' + (/account|payment|exp|not-allowed|nbf/i.test(String(m || '')) ? 'La sala aún no está preparada. Vuelve a intentarlo en unos minutos.'
       : 'Comprueba la conexión y vuelve a intentarlo.') + ' Si sigue sin ir, escríbenos por WhatsApp al 689 806 987.</p><button class="tl-btn" type="button" id="tlOtra">Volver a intentarlo</button>');
     $('tlOtra').onclick = function(){ SALA.fallo = false; senal(); };
