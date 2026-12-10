@@ -100,10 +100,10 @@ body{line-height:1.55;background:#f7f9fa}
 .tl-paso{background:#fff4e0;border:2px solid #F5862E;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:17.5px;font-weight:700;color:#17343c;line-height:1.5}
 .tl-btn.wa{background:#1a5a6a;color:#fff}
 /* 10/12: la sala del taller DENTRO de saneas.es/taller (Daily). Código → «el salón» con 12 butacas → videollamada. */
-.tl-entrar{background:#fff;border:2px solid #307c8d;border-radius:18px;padding:18px;margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.tl-entrar p{margin:0;flex:1 1 190px;font-size:17.5px;font-weight:700;color:#17343c;line-height:1.45}
-.tl-entrar p b{display:block;font-size:19.5px;color:#1a5a6a}
-.tl-entrar .tl-btn{margin:0;flex:1 1 170px;background:#1a5a6a;color:#fff;padding:16px}
+.tl-entrar{background:#fff;border:1px solid #dbe5e8;border-radius:18px;padding:16px;margin-top:16px;display:grid;gap:12px}
+.tl-entrar p{margin:-2px 0 0;font-size:16px;font-weight:600;color:#3a5a64;line-height:1.45;text-align:center}
+.tl-entrar .tl-btn{margin:0;padding:16px}
+.tl-entrar #tlEntrarBtn{background:#fff;color:#1a5a6a;border:2px solid #1a5a6a;font-size:18.5px}
 .tl-sala{background:#fff;border:1px solid #dbe5e8;border-radius:20px;padding:22px 18px;margin-top:16px}
 .tl-sala h2{font-size:26px;line-height:1.25;margin:0 0 10px;color:#1a5a6a}
 .tl-sala p{font-size:18px;line-height:1.55;font-weight:600;color:#17343c;margin:0 0 12px}
@@ -167,9 +167,10 @@ body{line-height:1.55;background:#f7f9fa}
     </div>
   </section>
 
-  <section id="tlEntrarBox" class="tl-entrar" aria-label="Entrar al taller">
-    <p><b>¿Ya tienes tu plaza?</b>El día del taller, entra aquí con tu código.</p>
-    <button class="tl-btn" type="button" id="tlEntrarBtn">Entrar al taller</button>
+  <section id="tlEntrarBox" class="tl-entrar" aria-label="Reservar o entrar al taller">
+    <a class="tl-btn oculto" href="#tlForm" id="tlIrReserva">Reservar y pagar · 10 €</a>
+    <button class="tl-btn" type="button" id="tlEntrarBtn">Ya tengo mi código: entrar al taller</button>
+    <p>El día del taller, con el código de tu correo, desde media hora antes.</p>
   </section>
 
   <!-- La sala: código → el salón (butacas) → videollamada -->
@@ -284,7 +285,7 @@ body{line-height:1.55;background:#f7f9fa}
   function mayus(s){ s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
   function edge(body){ if (PRUEBA) body.prueba = PRUEBA; return fetch(SB + '/functions/v1/taller', { method: 'POST', headers: H, body: JSON.stringify(body) }).then(function(r){ return r.json(); }); }
   function waBtn(txt, msg){ return '<a class="tl-btn sec" href="' + WA + encodeURIComponent(msg || 'Hola, me gustaría que me avisarais del próximo taller.') + '" target="_blank" rel="noopener">' + esc(txt) + '</a>'; }
-  function caja(html){ $('tlCarga').classList.add('oculto'); var c = $('tlCaja'); c.innerHTML = '<div class="tl-ok">' + html + '</div>'; c.classList.remove('oculto'); }
+  function caja(html){ $('tlCarga').classList.add('oculto'); $('tlIrReserva').classList.add('oculto'); var c = $('tlCaja'); c.innerHTML = '<div class="tl-ok">' + html + '</div>'; c.classList.remove('oculto'); }
   function textoPlazas(n){ return n <= 0 ? 'Completo' : n === 1 ? 'Última plaza' : n >= 6 ? 'Plazas disponibles' : 'Quedan ' + n + ' plazas'; }
 
   function sinTaller(){
@@ -321,6 +322,8 @@ body{line-height:1.55;background:#f7f9fa}
     document.querySelectorAll('.vMax').forEach(function(x){ x.textContent = t.plazas_max; });
     document.querySelectorAll('.vPrecio').forEach(function(x){ x.textContent = euros(t.precio); });
     botonSegunMedio();
+    var ir = $('tlIrReserva'); ir.textContent = 'Reservar y pagar · ' + euros(t.precio); ir.classList.remove('oculto');
+    ir.onclick = function(ev){ ev.preventDefault(); var f = $('tlForm'); window.scrollTo({ top: f.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' }); try { $('f_nombre').focus({ preventScroll: true }); } catch (e) {} };
     $('tlCarga').classList.add('oculto'); $('tlTodo').classList.remove('oculto');
   }
 
