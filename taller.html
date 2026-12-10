@@ -71,6 +71,34 @@ body{line-height:1.55;background:#f7f9fa}
 .tl-prueba{background:#fff4e8;border:2px dashed #F5862E;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:800;color:#7a3a06;margin-bottom:14px;text-align:center}
 .oculto{display:none !important}
 @media (max-width:400px){.tl-hero h1{font-size:31px}}
+/* 10/12: formas de pago (Bizum primero, grande; transferencia; «Otras formas de pago»: PayPal, tarjeta SumUp y Mollie) */
+.tl-medios{border:0;margin:20px 0 0;padding:0;min-width:0}
+.tl-medios legend{font-size:19px;font-weight:800;color:#17343c;padding:0;margin-bottom:10px}
+.tl-medio{display:flex;gap:12px;align-items:flex-start;border:2px solid #c9d7db;border-radius:14px;padding:14px;margin-top:10px;cursor:pointer;background:#fff}
+.tl-medio input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:#307c8d}
+.tl-medio b{display:block;font-size:18.5px;color:#17343c;line-height:1.3}
+.tl-medio span{display:block;font-size:16px;font-weight:600;color:#3a5a64;line-height:1.45;margin-top:2px}
+.tl-medio.grande{border-color:#307c8d;background:#eef7f9;padding:16px}
+.tl-medio.grande b{font-size:21px}
+.tl-medio:has(input:checked){border-color:#1a5a6a;box-shadow:0 0 0 3px rgba(48,124,141,.25)}
+.tl-otras{margin-top:14px;border-top:1px solid #dbe5e8;padding-top:6px}
+.tl-otras summary{font-size:17px;font-weight:800;color:#1a5a6a;cursor:pointer;padding:10px 0;list-style-position:inside}
+.tl-otras .tl-medio{padding:12px}
+.tl-otras .tl-medio b{font-size:17px}
+.tl-pago{text-align:left}
+.tl-pago .tl-imp{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eef7f9;border-radius:14px;padding:14px 16px;margin:14px 0 0;font-size:18px;font-weight:700;color:#17343c}
+.tl-pago .tl-imp b{font-size:20px}
+.tl-num{border:2px solid #307c8d;border-radius:16px;padding:16px;margin-top:14px;background:#fff}
+.tl-num .eti{font-size:16.5px;font-weight:800;color:#1a5a6a;text-transform:uppercase;letter-spacing:.04em}
+.tl-num .val{font-size:27px;font-weight:800;color:#17343c;margin:4px 0 10px;overflow-wrap:anywhere;line-height:1.25}
+.tl-num .val.iban{font-size:21px}
+.tl-num .nota{font-size:16px;font-weight:600;color:#3a5a64;margin:0 0 10px;line-height:1.45}
+.tl-copiar{display:inline-block;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid #307c8d;background:#fff;color:#1a5a6a;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.tl-copiar.hecho{background:#1a5a6a;color:#fff}
+.tl-num.peq{border-width:1px;border-color:#c9d7db}
+.tl-num.peq .val{font-size:21px}
+.tl-paso{background:#fff4e0;border:2px solid #F5862E;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:17.5px;font-weight:700;color:#17343c;line-height:1.5}
+.tl-btn.wa{background:#1a5a6a;color:#fff}
 </style>
 </head>
 <body>
@@ -131,9 +159,20 @@ body{line-height:1.55;background:#f7f9fa}
       <div class="tl-campo"><label for="f_email">Correo electrónico</label><input id="f_email" type="email" autocomplete="email" maxlength="120" placeholder="tucorreo@email.com"><small>Aquí te llegará el enlace del taller.</small></div>
       <div class="tl-campo"><label for="f_tel">WhatsApp</label><input id="f_tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"><small>Solo por si tenemos que avisarte de algo.</small></div>
       <label class="tl-check"><input type="checkbox" id="f_acepto"><span>Tengo 18 años o más y acepto las <a href="#tlCond">condiciones del taller</a> y la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+      <fieldset class="tl-medios">
+        <legend>¿Cómo quieres pagar?</legend>
+        <label class="tl-medio grande"><input type="radio" name="medio" value="bizum" checked><div><b>Bizum</b><span>Al 689 806 987 (Óscar). Te damos el número para copiarlo.</span></div></label>
+        <label class="tl-medio"><input type="radio" name="medio" value="transferencia"><div><b>Transferencia</b><span>A la cuenta de Saneas en ING (o Revolut).</span></div></label>
+        <details class="tl-otras" id="tlOtras">
+          <summary>Otras formas de pago</summary>
+          <label class="tl-medio"><input type="radio" name="medio" value="paypal"><div><b>PayPal</b><span>Con el enlace de PayPal de Saneas.</span></div></label>
+          <label class="tl-medio"><input type="radio" name="medio" value="tarjeta"><div><b>Tarjeta</b><span>Con el enlace de pago con tarjeta (SumUp).</span></div></label>
+          <label class="tl-medio"><input type="radio" name="medio" value="mollie"><div><b>Pago automático con Mollie</b><span>Tarjeta u otros medios. Se confirma al momento, sin mandar justificante.</span></div></label>
+        </details>
+      </fieldset>
       <div id="tlErr" class="tl-err oculto" role="alert"></div>
       <button class="tl-btn" id="tlPagar" type="submit">Reservar mi plaza · 10 €</button>
-      <p class="tl-seguro">Pago seguro. La confirmación te llega al momento por correo.</p>
+      <p class="tl-seguro" id="tlSeguro">Te guardamos la plaza 48 horas mientras nos llega el pago.</p>
     </form>
 
     <section class="tl-info tl-letra" id="tlCond">
@@ -174,7 +213,7 @@ body{line-height:1.55;background:#f7f9fa}
 </footer>
 
 <script>
-/* SANEAS · /taller (10/12/2026). Todo por la edge «taller»: {accion:'info'} → formulario → {accion:'crear'} → Mollie (pago único)
+/* SANEAS · /taller (10/12/2026) · v2: formas de pago (Bizum, transferencia, PayPal, tarjeta SumUp; Mollie la última). Pago a mano → reserva «pendiente_manual» 48 h + datos + justificante por WhatsApp. Todo por la edge «taller»: {accion:'info'} → formulario → {accion:'crear'} → Mollie (pago único)
    → vuelve a /taller?plaza=… → {accion:'estado'}. Apagado (config.talleres_activo=false) → «Ahora no hay ningún taller abierto». */
 (function(){
   var SB = 'https://uisrxztowgdpkxeuznfh.supabase.co';
@@ -226,11 +265,12 @@ body{line-height:1.55;background:#f7f9fa}
     document.querySelectorAll('.vMin').forEach(function(x){ x.textContent = t.plazas_min; });
     document.querySelectorAll('.vMax').forEach(function(x){ x.textContent = t.plazas_max; });
     document.querySelectorAll('.vPrecio').forEach(function(x){ x.textContent = euros(t.precio); });
-    $('tlPagar').textContent = 'Reservar mi plaza · ' + euros(t.precio);
+    botonSegunMedio();
     $('tlCarga').classList.add('oculto'); $('tlTodo').classList.remove('oculto');
   }
 
   var ERR = {
+    medio: 'Elige cómo quieres pagar.',
     nombre: 'Escribe tu nombre y tus apellidos.', email: 'Revisa tu correo: parece que le falta algo.',
     tel: 'Revisa tu WhatsApp. Si no es de España, ponlo con su prefijo (+44…).', acepto: 'Para seguir, marca la casilla de las condiciones.',
     completo: 'Lo sentimos: se acaban de ocupar todas las plazas.', cerrado: 'Las inscripciones de este taller ya están cerradas.',
@@ -241,16 +281,67 @@ body{line-height:1.55;background:#f7f9fa}
   function error(t){ var e = $('tlErr'); e.textContent = t; e.classList.remove('oculto'); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   function val(id){ return $(id).value.trim(); }
 
+  /* ── Formas de pago (10/12/2026). Los datos son los mismos que en la app (js/18-facturas.js: bloquePagoDirecto / bloqueOtrosPagos);
+        si cambia un número o una cuenta, se cambia en los dos sitios y en la edge «taller» (correo de la reserva). ── */
+  var PAGO = { bizum1: '689806987', bizum2: '676693237', iban: 'ES92 1465 0100 9420 6123 6296', revolut: 'ES22 1583 0001 1990 6408 6644',
+    titular: 'Oscar Belloso Jimenez', paypal: 'https://paypal.me/saneascom/', sumup: 'https://pay.sumup.com/b2c/XFTLTE3ENC' };
+  var MEDIO_TXT = { bizum: 'Bizum', transferencia: 'transferencia', paypal: 'PayPal', tarjeta: 'tarjeta' };
+  function medioElegido(){ var x = document.querySelector('input[name="medio"]:checked'); return x ? x.value : 'bizum'; }
+  function botonSegunMedio(){
+    var md = medioElegido(), pr = st.t ? euros(st.t.precio) : '10 €';
+    $('tlPagar').textContent = md === 'mollie' ? 'Pagar ' + pr + ' ahora' : 'Reservar mi plaza · ' + pr;
+    $('tlSeguro').textContent = md === 'mollie' ? 'Pago seguro con Mollie. La confirmación te llega al momento por correo.' : 'Te guardamos la plaza 48 horas mientras nos llega el pago.';
+  }
+  [].forEach.call(document.querySelectorAll('input[name="medio"]'), function(x){ x.addEventListener('change', botonSegunMedio); });
+  function tel3(t){ return String(t).replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3'); }
+  function concepto(n){ return 'Taller ' + String(n || '').trim().split(/\s+/).slice(0, 2).join(' '); }
+  function hastaTxt(iso){ try { return new Date(iso).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function copiable(eti, val, copia, extra, peq){
+    return '<div class="tl-num' + (peq ? ' peq' : '') + '"><div class="eti">' + esc(eti) + '</div><div class="val' + (/^ES/.test(copia) ? ' iban' : '') + '">' + esc(val) + '</div>'
+      + (extra ? '<p class="nota">' + extra + '</p>' : '') + '<button type="button" class="tl-copiar" data-copia="' + esc(copia) + '">Copiar</button></div>';
+  }
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest && ev.target.closest('.tl-copiar'); if (!b) return;
+    var v = b.getAttribute('data-copia');
+    function ok(){ b.textContent = 'Copiado'; b.classList.add('hecho'); setTimeout(function(){ b.textContent = 'Copiar'; b.classList.remove('hecho'); }, 2500); }
+    try { navigator.clipboard.writeText(v).then(ok, function(){ viejo(); }); } catch (e) { viejo(); }
+    function viejo(){ var t = document.createElement('textarea'); t.value = v; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+  });
+  /* Pantalla de «pago a mano»: importe, concepto, datos para copiar y el justificante por WhatsApp. */
+  function pagoManual(r, nombre){
+    var md = r.medio, imp = euros(r.importe || (st.t && st.t.precio) || 10), conc = r.concepto || concepto(nombre), tit = (st.t && st.t.titulo) || r.titulo || 'Come con calma';
+    var h = '<div class="tl-pago"><h2 style="text-align:center">Tu plaza está guardada</h2>'
+      + '<p>La guardamos hasta el <b>' + esc(hastaTxt(r.hasta)) + '</b> (hora de Madrid). <b>Se confirma en cuanto veamos el pago.</b></p>'
+      + '<div class="tl-imp"><span>Importe</span><b>' + esc(imp) + '</b></div>'
+      + '<div class="tl-imp"><span>Concepto</span><b>' + esc(conc) + '</b></div>';
+    if (md === 'bizum') h += copiable('Bizum a Óscar', tel3(PAGO.bizum1), PAGO.bizum1, 'Si al hacer el Bizum te dice que <b>está lleno</b>, usa el de abajo.')
+      + copiable('Bizum a Raquel', tel3(PAGO.bizum2), PAGO.bizum2, '', true);
+    else if (md === 'transferencia') h += copiable('Transferencia · ING', PAGO.iban, PAGO.iban.replace(/\s/g, ''), 'Titular: <b>' + esc(PAGO.titular) + '</b>')
+      + copiable('O a Revolut', PAGO.revolut, PAGO.revolut.replace(/\s/g, ''), 'Titular: ' + esc(PAGO.titular), true);
+    else if (md === 'paypal') h += '<a class="tl-btn" href="' + PAGO.paypal + Number(r.importe || 10) + '" target="_blank" rel="noopener">Pagar ' + esc(imp) + ' con PayPal</a>';
+    else if (md === 'tarjeta') h += '<a class="tl-btn" href="' + PAGO.sumup + '" target="_blank" rel="noopener">Pagar ' + esc(imp) + ' con tarjeta</a>'
+      + '<p class="tl-seguro">Se abre la página de pago con tarjeta de Saneas (SumUp). Escribe ' + esc(imp) + ' como importe.</p>';
+    var msg = 'Hola, soy ' + String(nombre || '').trim() + '. Te mando el justificante del taller ' + tit + ' (' + imp + ', ' + (MEDIO_TXT[md] || md) + ').';
+    h += '<div class="tl-paso">Último paso: cuando hayas pagado, <b>mándanos el justificante por WhatsApp al 689 806 987</b>. Sin él no sabemos que has pagado.</div>'
+      + '<a class="tl-btn wa" href="' + WA + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Mandar el justificante por WhatsApp</a>'
+      + '<small>Te hemos mandado estos datos también por correo. Si pasa el plazo sin el pago, la plaza se libera para otra persona.</small></div>';
+    caja(h); $('tlTodo').classList.add('oculto');
+    try { $('tlCaja').scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); } catch (e) {}
+  }
+
   $('tlForm').addEventListener('submit', function(ev){
     ev.preventDefault(); $('tlErr').classList.add('oculto');
     var p = { accion: 'crear', taller_id: st.t && st.t.id, nombre: val('f_nombre').replace(/\s+/g, ' '), email: val('f_email').toLowerCase(), tel: val('f_tel'),
       acepto: $('f_acepto').checked, origen: QS.get('desde') === 'app' ? 'app' : 'web' };
+    var md = medioElegido(); if (md !== 'mollie') p.medio = md;
     if (p.nombre.length < 5 || p.nombre.indexOf(' ') < 0) return error(ERR.nombre);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return error(ERR.email);
     if (p.tel.replace(/\D/g, '').length < 9) return error(ERR.tel);
     if (!p.acepto) return error(ERR.acepto);
-    var btn = $('tlPagar'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'Preparando el pago…';
+    var btn = $('tlPagar'), txt = btn.textContent; btn.disabled = true; btn.textContent = md === 'mollie' ? 'Preparando el pago…' : 'Guardando tu plaza…';
     edge(p).then(function(r){
+      if (r && r.ok && r.manual){ try { history.replaceState(null, '', '/taller?plaza=' + r.plaza + (PRUEBA ? '&prueba=' + encodeURIComponent(PRUEBA) : '')); } catch (e) {}
+        return pagoManual(r, p.nombre); }
       if (r && r.ok && r.checkoutUrl){ location.href = r.checkoutUrl; return; }
       if (r && r.error === 'ya_inscrito'){
         return caja('<h2>Ya tienes tu plaza</h2><p>El correo ' + esc(p.email) + ' ya tiene plaza en «' + esc(st.t.titulo) + '». Si quieres venir con alguien, que se apunte con su propio correo.</p>'
@@ -303,6 +394,12 @@ body{line-height:1.55;background:#f7f9fa}
           + '<p><b>Tu plaza queda guardada para el siguiente taller.</b> No tienes que hacer nada: te escribimos con la fecha.</p>' + waBtn('Escríbenos por WhatsApp', 'Hola, tengo una duda con mi plaza del taller.'));
         try { history.replaceState(null, '', '/taller'); } catch (e) {}
         return;
+      }
+      if (r.estado === 'pendiente_manual') return pagoManual(r, r.nombre_completo || r.nombre);
+      if (r.estado === 'anulada') return caja('<h2>Esta reserva está anulada</h2><p>Si crees que es un error, escríbenos y lo miramos.</p>' + waBtn('Escríbenos por WhatsApp', 'Hola, tengo una duda con mi reserva del taller.'));
+      if (r.estado === 'caducada' && r.medio && r.medio !== 'mollie'){
+        return caja('<h2>El plazo para pagar ha terminado</h2><p>Como no nos llegó el pago a tiempo, la plaza se ha liberado. Si ya habías pagado, escríbenos y lo arreglamos.</p>'
+          + '<a class="tl-btn" href="/taller">Volver a reservar</a>' + waBtn('Escríbenos por WhatsApp', 'Hola, había reservado el taller y ya he pagado.'));
       }
       if (r.estado === 'caducada'){
         return caja('<h2>El pago no se ha completado</h2><p>No se te ha cobrado nada. Mientras no se complete el pago, la plaza no queda reservada.</p><a class="tl-btn" href="/taller' + (PRUEBA ? '?prueba=' + encodeURIComponent(PRUEBA) : '') + '">Volver a intentarlo</a>');
