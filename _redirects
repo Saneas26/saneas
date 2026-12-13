@@ -4,3 +4,5 @@
 /talleres /taller 301
 /talleres/ /taller 301
 /talleres.html /taller 301
+/pagar https://app.saneas.es/ 302
+/pagar/ https://app.saneas.es/ 302
