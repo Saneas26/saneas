@@ -127,7 +127,7 @@ a:focus-visible{outline:3px solid #f5862e;outline-offset:5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 </style>
 </head><body>
-<header><a href="/" class="brand" aria-label="Saneas, inicio">Saneas</a><a class="nav-cta" href="#empezar">Quiero empezar el 7</a></header>
+<header><a href="/" class="brand" aria-label="Saneas, inicio">Saneas</a><a class="nav-cta js-empezar" href="#empezar">Quiero empezar el 7</a></header>
 <main>
 <section class="hero">
   <div class="cuenta" id="cuenta" hidden><span>Empezamos en</span><strong id="dias">—</strong><span id="diasTxt">días</span></div>
@@ -139,7 +139,7 @@ a:focus-visible{outline:3px solid #f5862e;outline-offset:5px}
   </div>
   <p class="sub">Es lo que se pierde en Saneas con la <b>Dieta de la NASA</b>. Empezamos el <b>jueves 7 de enero</b>, justo después de Reyes. ¿Te vienes?</p>
   <div class="botones">
-    <a class="button naranja" href="https://app.saneas.es">Quiero empezar el 7</a>
+    <a class="button naranja js-empezar" href="https://app.saneas.es/?campana=nasa">Quiero empezar el 7</a>
     <a class="button ghost" href="https://api.whatsapp.com/send?phone=34689806987&text=Hola%2C%20quiero%20empezar%20el%207%20de%20enero%20con%20la%20Dieta%20de%20la%20NASA.">Preguntar por WhatsApp</a>
   </div>
   <p class="nota">60&nbsp;€ al mes, como tu Netflix. Sin permanencia y sin domiciliar nada.</p>
@@ -203,7 +203,7 @@ a:focus-visible{outline:3px solid #f5862e;outline-offset:5px}
   <h2>Tres pasos.<br>Y el jueves 7, empiezas.</h2>
   <ol class="pasos">
     <li><span class="cuando">Ya, antes de Reyes</span><h3>Entra en la app</h3><p>Desde <b>app.saneas.es</b> o descargándola en Google Play o App Store.</p></li>
-    <li><span class="cuando">En cinco minutos</span><h3>Rellena tu ficha y elige tu día</h3><p>Unas preguntas de salud para que tu dieta encaje contigo, y el día de la semana para tu consulta.</p></li>
+    <li><span class="cuando">En cinco minutos</span><h3>Rellena tu ficha</h3><p>Unas preguntas de salud para que tu dieta encaje contigo. Óscar te asigna tu día y hora de consulta.</p></li>
     <li><span class="cuando">Jueves 7 de enero</span><h3>Empiezas</h3><p>Tu Dieta de la NASA en el móvil y tu primera consulta con Óscar esa semana.</p></li>
   </ol>
 </section>
@@ -212,7 +212,7 @@ a:focus-visible{outline:3px solid #f5862e;outline-offset:5px}
   <h2>Este año, empieza con un plan.<br>No con un propósito.</h2>
   <p class="lead" style="margin:0 auto 34px">Jueves 7 de enero. Te esperamos.</p>
   <div class="botones">
-    <a class="button naranja" href="https://app.saneas.es">Quiero empezar el 7</a>
+    <a class="button naranja js-empezar" href="https://app.saneas.es/?campana=nasa">Quiero empezar el 7</a>
     <a class="button ghost" href="https://api.whatsapp.com/send?phone=34689806987&text=Hola%2C%20quiero%20empezar%20el%207%20de%20enero%20con%20la%20Dieta%20de%20la%20NASA.">Preguntar por WhatsApp</a>
   </div>
 </section>
@@ -232,6 +232,15 @@ a:focus-visible{outline:3px solid #f5862e;outline-offset:5px}
     document.getElementById('dias').textContent = falta;
     document.getElementById('diasTxt').textContent = falta === 1 ? 'día' : 'días';
     caja.hidden = false;
+  }
+  // Pasado el 19 de enero la NASA ya no se promete: el botón lleva a la app sin más
+  var hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' });
+  if (hoy > '2027-01-19') {
+    var bs = document.querySelectorAll('.js-empezar');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].textContent = 'Empieza aquí';
+      if (bs[i].getAttribute('href') !== '#empezar') bs[i].setAttribute('href', 'https://app.saneas.es');
+    }
   }
 })();
 </script>
